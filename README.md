@@ -1,5 +1,7 @@
 # DualDynamicCipher 3.0
 
+**English** · [简体中文](docs/i18n/README.zh_CN.md) · [日本語](docs/i18n/README.ja_JP.md) · [한국어](docs/i18n/README.ko_KR.md) · [Français](docs/i18n/README.fr_FR.md) · [Deutsch](docs/i18n/README.de_DE.md) · [Español](docs/i18n/README.es_ES.md) · [Русский](docs/i18n/README.ru_RU.md)
+
 Encrypt files offline on Windows. Protect each file with a passphrase, your Windows profile, or a separate portable key. DDC3 keeps the original in place and can also restore existing DDC2 file pairs.
 
 **[Download DualDynamicCipher 3.0.0 for Windows x64](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.0.0/DualDynamicCipher-3.0.0.exe)** · [SHA-256](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.0.0/DualDynamicCipher-3.0.0.exe.sha256) · [Release notes](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v3.0.0) · [Previous release · v2.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v2.0.0)
