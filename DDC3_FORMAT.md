@@ -20,3 +20,7 @@ DDK3 key record = ASCII DDK3 || version 1 || protection u8 || UID || body || HMA
 ## Compatibility
 
 DDC2 dispatches to the unchanged pair.read_pair and pair.transform with the original DDK2. DDC2 contains no filename. Restore to a new user-selected name. All monitoring uses pair.dynamic with its original 10 ms slots and 32–128 characters. K(monitor) supplies the seed after a DDC3 operation. The initial process-only seed has no association with a file. Monitoring grants no access control.
+
+## Application policy
+
+New password envelopes, including protected copies, require at least 12 characters and reject all-whitespace passwords. The reader preserves compatibility with previously accepted nonempty passwords. Raw portable records are distinct from password records. Direction-changing controls in basenames are rejected to avoid misleading file extensions. Wire layout and derivation parameters are unchanged.

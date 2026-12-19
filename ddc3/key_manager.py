@@ -1,6 +1,6 @@
 import hmac
 import os
-from pathlib import Path
+from .windows_io import source
 
 import win32crypt
 from argon2.low_level import Type, hash_secret_raw
@@ -34,7 +34,9 @@ def kek(password, salt):
 
 
 def wrap(prefix, secret, password):
+    require(len(secret) == 32 and len(prefix) == 22)
     if prefix[5] == PASSWORD:
+        require(len(password) >= 12 and not password.isspace(), "short")
         salt, nonce = os.urandom(16), os.urandom(12)
         return salt + nonce + AESGCM(kek(password, salt)).encrypt(nonce, secret, prefix)
     if prefix[5] == WINDOWS:
@@ -56,19 +58,28 @@ def unwrap(prefix, body, password):
         raise Fault("account") from None
 
 
-def record(uid, secret, password=""):
-    prefix = b"DDK3\x01" + bytes([PASSWORD if password else PORTABLE]) + uid
-    value = prefix + (wrap(prefix, secret, password) if password else secret)
+_RAW = object()
+
+
+def record(uid, secret, password=_RAW):
+    # Omitting the argument requests a raw portable key. Never downgrade a
+    # password-wrapping request when the supplied password is empty.
+    require(len(uid) == 16 and len(secret) == 32)
+    protected = password is not _RAW
+    if protected:
+        require(isinstance(password, str) and password, "needpass")
+    prefix = b"DDK3\x01" + bytes([PASSWORD if protected else PORTABLE]) + uid
+    value = prefix + (wrap(prefix, secret, password) if protected else secret)
     return value + tag(secret, uid, b"record", value)
 
 
 def load(path, password=""):
     require(path, "needkey")
-    with Path(path).open("rb") as f:
+    with source(path) as f:
         raw = f.read(131)
     require(raw[:5] == b"DDK3\x01" and len(raw) in (86, 130), "badkey")
     uid, mode, body = raw[6:22], raw[5], raw[22:-32]
-    require(mode in (PASSWORD, PORTABLE), "badkey")
+    require((mode, len(body)) in ((PASSWORD, 76), (PORTABLE, 32)), "badkey")
     secret = body if mode == PORTABLE else unwrap(raw[:22], body, password)
     require(len(secret) == 32 and hmac.compare_digest(
         tag(secret, uid, b"record", raw[:-32]), raw[-32:]), "badkey")

@@ -95,4 +95,4 @@ class Job(QThread):
     @staticmethod
     def validate(password, confirm):
         km.require(password==confirm,"mismatch")
-        km.require(len(password)>=12,"short")
+        km.require(len(password)>=12 and not password.isspace(),"short")

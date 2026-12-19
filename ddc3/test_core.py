@@ -148,12 +148,12 @@ class FormatTests(unittest.TestCase):
                 self.s.open("wb").close()
 
     def test_pending(self):
-        rename=os.rename
+        rename=f.rename_open
         def interrupt(src,dest):
-            if str(src).endswith(".pending"):
+            if dest.suffix == ".ddc":
                 raise OSError()
             rename(src,dest)
-        with patch("os.rename",side_effect=interrupt),self.assertRaisesRegex(km.Fault,"pending"):
+        with patch.object(f,"rename_open",side_effect=interrupt),self.assertRaisesRegex(km.Fault,"pending"):
             f.encrypt(self.s,self.p,3)
         p=next(self.p.glob("*.pending"))
         k=next(self.p.glob("*.ddk"))

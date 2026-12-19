@@ -263,7 +263,7 @@ class Window(QWidget):
         self.strength()
 
     def strength(self):
-        n = len(self.inputs["pw"].text())
+        n = len(self.inputs["pw"].text()) if self.inputs["pw"].text().strip() else 0
         self.hint.setText(self.t("short" if n < 12 else "long" if n >= 16 else "medium"))
 
     def pick(self, i):
@@ -352,6 +352,10 @@ class Window(QWidget):
                 values["pw"] = values["again"] = ""
             if not self.confirm_encryption(values):
                 return
+        if action in ("import","export","protect"):
+            self.clear_vault()
+        if action in ("check","report"):
+            self.report = {}
         if action in ("encrypt","decrypt","recover"):
             self.auth, self.mode = "untested", None
             self.report = {}

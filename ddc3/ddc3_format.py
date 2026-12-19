@@ -1,7 +1,7 @@
 """Versioned streams. Every entry point here runs in a worker."""
 import hmac
 import os
-from pathlib import Path
+from .windows_io import source
 
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 import pair
@@ -16,7 +16,7 @@ def nonce(i):
 
 
 def identify(path):
-    with Path(path).open("rb") as f:
+    with source(path) as f:
         p = f.read(22)
     if p[:4] == b"DDC2":
         return "DDC2", km.PORTABLE
@@ -52,7 +52,11 @@ def parse(src, key, password):
     length = src.read(2)
     n = int.from_bytes(length, "big")
     require(len(length) == 2 and n <= 4096)
+    require((mode == km.PASSWORD and n == 76) or
+            (mode == km.WINDOWS and n > 0) or
+            (mode == km.PORTABLE and n == 0))
     env = src.read(n)
+    require(len(env) == n)
     header = prefix + length + env
     if mode == km.PORTABLE:
         require(not n)

@@ -4,6 +4,8 @@ Windows review build on the ddc3-development branch. The original DDC2 applicati
 
 ## Install and run
 
+Use trusted local directories without junctions or symlinks. Network shares, device paths, alternate streams and parent traversal are rejected. Copy portable pairs to an ordinary local folder before opening them.
+
 Use 64-bit Python 3.12 with the Windows Python launcher, a local NTFS work area and several GiB of free space for the tests. From the repository root in PowerShell run
 
 ~~~powershell
