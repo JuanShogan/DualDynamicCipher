@@ -44,3 +44,15 @@ Settings switches between eight Qt catalogs without replacing the worker, select
 Build recompiles catalogs, runs the complete suite, creates a single Windows executable, runs its isolated self-test and produces dist/DualDynamicCipher-3.0.0.exe.sha256. Review the separate Windows Actions job, security notes and binary licensing before any public release. Do not publish from an unreviewed branch. Use the approved tag to archive the complete source and attach the matching checksum, release notes, security statement and dependency notices.
 
 [Format](DDC3_FORMAT.md) · [Security review](SECURITY_DDC3.md) · [Compatibility](DDC2_COMPATIBILITY.md) · [Changes](CHANGELOG_DDC3.md)
+
+## Guided Windows walkthrough
+
+Run the review build from a writable folder in PowerShell.
+
+~~~powershell
+.\dist\DualDynamicCipher-3.0.0.exe --walkthrough
+~~~
+
+The demonstration uses the production pages and background jobs. It supplies generated paths in place of file dialogs and approves encryption only for the demonstration sample. It uses a temporary settings file and switches among all eight languages without changing the normal application preference. It also checks an intentionally incorrect password, backup and recovery with a protected key copy, security report export and a fixed DDC2 vector from the v2.0.0 tests.
+
+When the window closes, inspect the new DDC3-review-* folder in the working directory. Successful completion writes verified.json and application screenshots. Partial screenshots alone do not indicate success. Temporary samples and keys are removed on normal exit. The screenshots show only demonstration data. Normal launch still prompts before encryption.

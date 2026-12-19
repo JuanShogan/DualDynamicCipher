@@ -149,8 +149,13 @@ class Desktop(unittest.TestCase):
             self.assertEqual(w.result[0],"done")
             self.assertIn(key.stem,w.vinfo.text())
         self.assertEqual(len(list(self.p.glob("*.ddk"))),3)
+        self.assertEqual(w.inputs["vk"].text(), w.result[1])
+        self.assertEqual(w.vault_info[1], 1)
+        w.inputs["open"].setText("unrelated password")
         report=self.p/"report.json"
         w.submit("report",str(report))
         self.wait(lambda:not w.job)
+        self.assertEqual(w.inputs["open"].text(), "unrelated password")
+        self.assertNotIn("unrelated password",report.read_text())
         self.assertIn("untested",report.read_text())
         self.assertNotIn(key.stem,report.read_text())

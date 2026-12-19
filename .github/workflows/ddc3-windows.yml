@@ -24,6 +24,14 @@ jobs:
           $env:DDC_PYTHON = (Get-Command python.exe).Source
           .\ddc3\build.bat
           exit $LASTEXITCODE
+      - name: Exercise all eight pages in the packaged application
+        shell: pwsh
+        run: |
+          $env:QT_QPA_PLATFORM = "offscreen"
+          $p = Start-Process -FilePath .\dist\DualDynamicCipher-3.0.0.exe -ArgumentList "--walkthrough" -WorkingDirectory $env:RUNNER_TEMP -PassThru -Wait -WindowStyle Hidden
+          if ($p.ExitCode -ne 0) { throw "Walkthrough failed" }
+          $events = Get-Content "$env:RUNNER_TEMP/DDC3-review-*/verified.json" -Raw | ConvertFrom-Json
+          if (($events.page | Sort-Object -Unique).Count -ne 8 -or ($events.locale | Sort-Object -Unique).Count -ne 8) { throw "Incomplete coverage" }
       - uses: actions/upload-artifact@v4
         with:
           name: DDC3-windows-review

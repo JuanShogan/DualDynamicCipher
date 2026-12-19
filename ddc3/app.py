@@ -329,21 +329,35 @@ class Window(QWidget):
         if p:
             self.submit("report",p)
 
+    def confirm_encryption(self, values):
+        return QMessageBox.question(self,self.t("encrypt"),
+            self.t("ask")+"  "+str(len(values["files"]))+"\n"+values["1"]) == QMessageBox.Yes
+
     def submit(self, action, dest=""):
         if self.job:
             return
-        values = {k:w.text() for k,w in self.inputs.items()}
+        fields = {
+            "encrypt": ("1","keys","pw","again"),
+            "decrypt": ("2","key","open","name"),
+            "recover": ("key","open"),
+            "import": ("vk","vp"),
+            "export": ("vk","vp","vo"),
+            "protect": ("vk","vp","vo","new","repeat")
+        }.get(action, ())
+        values = {k:self.inputs[k].text() for k in fields}
         values.update(mode=self.combo.currentIndex()+1, files=self.lists[0].paths(),
                       encrypted=self.lists[1].paths(), dest=dest, auth=self.auth, protection=self.mode)
         if action=="encrypt":
-            if QMessageBox.question(self,self.t("encrypt"),self.t("ask")+"  "+str(len(values["files"]))+
-                                    "\n"+values["1"]) != QMessageBox.Yes:
+            if values["mode"]!=1:
+                values["pw"] = values["again"] = ""
+            if not self.confirm_encryption(values):
                 return
         if action in ("encrypt","decrypt","recover"):
             self.auth, self.mode = "untested", None
             self.report = {}
         self.job = Job(action,values)
-        for edit in self.inputs.values():
+        for field in fields:
+            edit = self.inputs[field]
             if edit.echoMode()==QLineEdit.Password:
                 edit.clear()
         for i in (1,2,4,5):
@@ -380,7 +394,11 @@ class Window(QWidget):
             if job.action=="encrypt" and self.mode==3:
                 code = "backup"
         elif job.action in ("import","export","protect"):
-            self.vault_info, detail = job.value
+            info, detail = job.value
+            if job.action=="protect":
+                # The selected key remains unchanged. Only the new copy is wrapped.
+                self.inputs["vk"].setText(detail)
+            self.vault_info = info
         elif job.action in ("check","report"):
             self.report = job.value
         self.result = code,detail
@@ -400,6 +418,9 @@ class Window(QWidget):
 def main():
     app = QApplication(sys.argv)
     demo = "--self-test" in sys.argv
+    if "--walkthrough" in sys.argv:
+        from .walkthrough import run
+        return run(app, Window)
     w = Window()
     w.show()
     if demo:
