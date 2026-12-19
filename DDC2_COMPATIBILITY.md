@@ -10,7 +10,7 @@ The DDC3 bridge calls pair.read_pair and pair.transform from the original implem
 
 ## Windows checks
 
-- Local build gate: 43/43 tests passed, including 25 original tests, 14 new core tests and four new desktop tests.
+- Local build gate: 54/54 tests passed, including 25 original tests, 14 DDC3 core tests, 11 security regression tests and four desktop tests.
 - Additional native Windows Qt run: 4/4 desktop tests passed. Exercised 8 languages, 8 pages, 1024×680 and 1280×800 layouts, drag and drop, background cancellation, password field clearing, persistent preferences and task identity across a language change.
 - Round trip for password, DPAPI and portable modes passed. Changed header, metadata, body and tags, reordered blocks, extra bytes and truncation were rejected. Recovery after a simulated second rename failure passed. A forced exit of a dedicated child while staging left no partial file in the test directory.
 - The packaged executable passed --self-test on Windows. This checks all three modes, recovered bytes, seed consistency, runtime checks and catalog loading. It does not simulate a separate physical machine.

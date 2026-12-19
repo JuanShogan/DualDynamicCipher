@@ -268,7 +268,7 @@
     </message>
     <message>
       <source>notice</source>
-      <translation>审核版本。请保留原件。未经独立审计。</translation>
+      <translation>请保留原件。未经独立审计。</translation>
     </message>
     <message>
       <source>short</source>

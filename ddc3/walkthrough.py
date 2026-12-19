@@ -40,7 +40,7 @@ def run(app, base):
                     app.exit(2)
 
             settings = QSettings(str(Path(tmp)/"demo.ini"), QSettings.IniFormat)
-            settings.setValue("locale", "zh_CN")
+            settings.setValue("locale", "en_US")
             w = Viewer(settings)
             w.setWindowTitle("DualDynamicCipher 3.0   /   Walkthrough")
             w.setWindowFlag(Qt.WindowDoesNotAcceptFocus)
@@ -209,7 +209,7 @@ def exercise(w, evidence, events):
         check(w.lang.code==code and w.dash.worker is worker and worker.seed is active
               and w.nav[1].text()==w.t("encrypt") and w.t("encrypt")!="encrypt","locale")
         capture("14-"+code,round=reading()[0])
-    w.languages.setCurrentIndex(0)
+    w.languages.setCurrentIndex(list(LANGS).index("en_US"))
     visit(7)
     capture("15-about")
     yield 1600

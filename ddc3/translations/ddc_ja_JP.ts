@@ -268,7 +268,7 @@
     </message>
     <message>
       <source>notice</source>
-      <translation>審査版。原本を保存してください。独立監査未実施。</translation>
+      <translation>原本を保存してください。独立監査未実施。</translation>
     </message>
     <message>
       <source>short</source>

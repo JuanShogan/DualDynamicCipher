@@ -268,7 +268,7 @@
     </message>
     <message>
       <source>notice</source>
-      <translation>Version à examiner. Gardez les originaux. Aucun audit indépendant.</translation>
+      <translation>Gardez les originaux. Aucun audit indépendant.</translation>
     </message>
     <message>
       <source>short</source>

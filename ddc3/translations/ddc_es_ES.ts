@@ -268,7 +268,7 @@
     </message>
     <message>
       <source>notice</source>
-      <translation>Versión de prueba. Conserve los originales. Sin auditoría independiente.</translation>
+      <translation>Conserve los originales. Sin auditoría independiente.</translation>
     </message>
     <message>
       <source>short</source>

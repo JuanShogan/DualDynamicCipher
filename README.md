@@ -1,117 +1,78 @@
-# DualDynamicCipher
+# DualDynamicCipher 3.0
 
-Encrypt a file on Windows and restore it offline on another PC. Each encryption creates a portable pair — an encrypted file (`.ddc`) and its matching key (`.ddk`). No account or network connection is needed.
+Encrypt files offline on Windows. Protect each file with a passphrase, your Windows profile, or a separate portable key. DDC3 keeps the original in place and can also restore existing DDC2 file pairs.
 
-**[Download DualDynamicCipher.exe for Windows x64](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v2.0.0/DualDynamicCipher.exe)** · v2.0.0 · 40.3 MiB · No Python installation required
+**[Download DualDynamicCipher 3.0.0 for Windows x64](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.0.0/DualDynamicCipher-3.0.0.exe)** · [SHA-256](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.0.0/DualDynamicCipher-3.0.0.exe.sha256) · [Release notes](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v3.0.0) · [Previous release · v2.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v2.0.0)
 
-[Release notes](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v2.0.0) · [SHA-256 checksum](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v2.0.0/DualDynamicCipher.exe.sha256) · [How it works](#how-the-dual-dynamic-design-works) · [Build from source](#run-from-source)
+![The Windows dashboard showing the current logical round, lock length, process measurements and authentication status](docs/screenshots/v3/home.png)
 
-> [!IMPORTANT]
-> **Keep the key private and back it up separately.** The `.ddk` contains the full, unencrypted master secret. Anyone with both files can decrypt them. If you lose the key, the app cannot recover the encrypted copy. The project has not undergone an independent security audit.
+## Start with a test file
 
-## Quick start
-
-The Windows executable is unsigned. Download it from the release link above. To check the file, open PowerShell in your download folder and compare the result below with the [published checksum](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v2.0.0/DualDynamicCipher.exe.sha256).
+The standalone EXE is unsigned and needs no Python installation. Download both files above to the same folder. Open PowerShell there to check the download against the published digest.
 
 ```powershell
-(Get-FileHash .\DualDynamicCipher.exe -Algorithm SHA256).Hash
+$exe = '.\DualDynamicCipher-3.0.0.exe'
+$expected = (Get-Content "$exe.sha256" -Raw).Split(' ')[0]
+(Get-FileHash $exe -Algorithm SHA256).Hash -eq $expected
 ```
 
-Double-click `DualDynamicCipher.exe`. Try the steps below with a disposable file first. The screenshots show the Windows app processing a generated ZIP archive. The same steps work for photos, videos, documents and other binary files.
+If the result is `False`, stop and check the download. A matching digest confirms the file matches the checksum. It does not identify the publisher.
 
-### 1. Encrypt a file
+1. Run the EXE. In **Settings**, choose your language if you want to override the system default.
+2. Open **Encrypt** and drop one or more files into the list. Select an existing local NTFS output folder and a protection mode below. Confirm the batch.
+3. Open **Decrypt** and load a resulting `.ddc`. Supply the required password or key. Choose a separate output folder to avoid a filename collision.
+4. Verify the restored content against your original before relying on the encrypted copy. The app refuses to overwrite existing files.
 
-1. On **Encrypt**, drag `Project.zip` into **Original file** or click **Browse**.
-2. Use the two **Save as** buttons to choose where each output goes. Both default to the original folder. For sensitive data, put the key on a separate, protected drive.
-3. Click **Encrypt and create key**, confirm all three paths and wait for **Both files created**. The app keeps the original and refuses to overwrite existing files.
+| Mode | What to keep | Important limitation |
+| --- | --- | --- |
+| Password Protected | The encrypted file and a unique passphrase of at least 12 characters | There is no password reset. |
+| Windows Protected | The encrypted file and access to the original Windows profile | Losing the DPAPI profile can mean losing access. |
+| Portable Key | The encrypted file and the matching `.ddk`, stored separately | Anyone holding both raw files can decrypt them. |
 
-![Encrypt tab showing Project.zip and the two completed outputs in separate folders](docs/screenshots/encrypt.png)
+The screenshots below follow a generated sample through the English Windows app. Portable mode uses a random identifier for the two output names. DDC3 restores the original filename by default.
 
-| File | What to do with it |
+| Encrypt | Decrypt |
 | --- | --- |
-| `Project.zip` | Keep this readable original until you have verified recovery. |
-| `Project.zip.ddc` | Store or transfer the encrypted copy. Its default filename reveals the original name. |
-| `Project.zip.ddk` | Protect the key separately. Encrypting the same ZIP again produces a different pair. |
+| ![Encrypting sample.bin with a separate portable key folder](docs/screenshots/v3/encrypt.png) | ![Restoring the matching portable file pair](docs/screenshots/v3/decrypt.png) |
 
-### 2. Restore and verify
+## Keys and recovery
 
-1. Open **Decrypt**. The app fills in the latest pair automatically. After restarting or moving to another PC, browse to the matching `.ddc` and `.ddk` files.
-2. Check for **Header verified**. This confirms the pair matches the header. The app checks the contents during decryption.
-3. Choose a new destination such as `Restored\Project.zip`. If you renamed the encrypted file, supply the original extension yourself.
-4. Click **Verify and decrypt**. Wait for **All chunks verified**, then open the restored file.
+Use **Key Vault** to verify a DDK3 record, export a backup or wrap a copy with a password. **Protecting a copy leaves the original raw key valid.** Security Center warns about this exposure in portable mode.
 
-![Decrypt tab after all chunks were verified and Project.zip was restored](docs/screenshots/decrypt.png)
+If a drive disconnects after the key is saved, select the matching `.ddc.pending` and key in **Decrypt**, then choose **Recover pending pair**. Recovery authenticates all chunks before renaming the file. If there is no usable key, retry from your retained original.
 
-For a byte-for-byte check, run this in PowerShell from the folder containing the example directories. A successful comparison returns `True`.
-
-```powershell
-$original = Get-FileHash .\Documents\Project.zip
-$restored = Get-FileHash .\Restored\Project.zip
-$original.Hash -eq $restored.Hash
-```
-
-### 3. Inspect the live monitor
-
-With a matching pair loaded, select **Monitor**. Watch the round number, lock length and lock value change. The lower panel shows the application's CPU usage and working set. The key stays hidden. You never need to copy the displayed lock to decrypt a file.
-
-![Monitor tab showing a verified header, logical round, 39-character lock, CPU usage and memory](docs/screenshots/monitor.png)
-
-## How the dual dynamic design works
-
-**File encryption** and **the live monitor** use separate keys. Only the monitor depends on the clock.
-
-| Component | How it works |
+| Key Vault | Security Center |
 | --- | --- |
-| File pairing | Each encryption draws a fresh 128-bit file identifier and 256-bit master secret from the operating system. HKDF-SHA-256 derives separate keys for the header, file contents and monitor. |
-| Data protection | HMAC-SHA-256 authenticates the header. AES-256-GCM authenticates and encrypts each 1 MiB chunk with a unique index under the file key. The reader checks the expected length and chunk order. |
-| Dynamic round key | Every 10 ms of Unix time identifies a new logical round. HMAC-SHA-256 combines the monitor key and round number to derive a 256-bit round key. |
-| Dynamic lock | The round key generates the displayed hexadecimal string. Its length cycles from 32 to 128 characters. The display samples about every 50 ms, so it skips some of the 100 logical rounds per second. |
+| ![Verifying a generated portable key by its public ID](docs/screenshots/v3/vault.png) | ![Diagnostic results including the portable key warning](docs/screenshots/v3/security.png) |
 
-The two dynamic values stay synchronized because the lock derives from the same round key. **Neither file changes while the app is closed.** When reopened, the monitor calculates the current round directly. Clock differences can change the displayed lock, and clock rollback can repeat it. Neither affects recovery. The lock provides no expiry, revocation or additional protection against someone who has both files.
+## What changes every 10 milliseconds?
 
-Read the [DDC2 file format and security model](ARCHITECTURE.md) for the exact key derivation, nonce layout and failure handling.
+The **Dual Dynamic** monitor computes a logical round from the system clock and derives a 256-bit round key using HMAC-SHA-256. That key generates a lock whose length cycles from 32 to 128 characters. The app displays only the length and samples roughly every 50 ms. Clock changes can repeat or skip rounds. Stored files stay unchanged and decryption does not depend on the clock.
 
-## Troubleshooting
+File encryption uses a fresh secret and identifier per file. HKDF-SHA-256 separates keys for header authentication, encrypted metadata, content and monitoring. AES-256-GCM protects each indexed 1 MiB chunk. Padding hides the exact length while exposing the block count. Password mode uses Argon2id to derive the wrapping key.
 
-| Symptom | Next step |
-| --- | --- |
-| Pair check failed | Check that both files came from the same encryption operation, even if their names match. |
-| Authentication failed | Preserve both inputs and try a known-good backup. A valid header alone cannot rule out damaged content. |
-| Destination already exists | Choose a new output filename. |
-| A drive disconnected during processing | Keep the original and retry with new filenames. The two outputs are committed separately. A lone key or sensitive temporary file may remain. Inspect temporary files only after the app exits. |
+<details>
+<summary>More screenshots from the Windows walkthrough</summary>
 
-## Run from source
+![Dual Dynamic monitoring history](docs/screenshots/v3/dynamic.png)
+![Language settings](docs/screenshots/v3/settings.png)
+![About DualDynamicCipher 3.0.0](docs/screenshots/v3/about.png)
 
-Install 64-bit Python 3.12 on Windows with the Python launcher. Clone the repository and start the application from PowerShell.
+</details>
+
+## Compatibility and development
+
+To recover a DDC2 file, select the original `.ddc` and `.ddk` on **Decrypt** and supply the desired output name. DDC2 cannot read DDC3. The root-level `app.py` and `start.bat` remain the DDC2 entry points. Use the **ddc3** scripts for version 3.
 
 ```powershell
 git clone https://github.com/JuanShogan/DualDynamicCipher.git
 cd DualDynamicCipher
-.\start.bat
+.\ddc3\install.bat
+.\ddc3\start.bat
 ```
 
-The launcher creates a local virtual environment and installs dependencies on first use. That step needs access to a Python package index. Once installed, file operations need no network connection.
+Building from source requires Windows and Python 3.12. Run `.\ddc3\test.bat` for the full suite or `.\ddc3\build.bat` to test, package and verify the EXE. For an isolated demonstration, run `.\DualDynamicCipher-3.0.0.exe --walkthrough` from a writable folder containing the EXE.
 
-## Test and build
+This project has not undergone an independent security audit. Use trusted local directories. Keep backups and read the [security review](SECURITY_DDC3.md) before using sensitive data.
 
-Run these commands from the repository root after the first launch. The test suite generates temporary files, including a 512 MiB sample. Allow at least 2 GiB of free space.
-
-```powershell
-$python = '.\.venv\Scripts\python.exe'
-& $python -m unittest -v
-& $python app.py --self-test
-& $python -m pip install pyinstaller==6.22.3
-& $python -m PyInstaller DualDynamicCipher.spec
-```
-
-The build produces `dist\DualDynamicCipher.exe`. The tests exercise wrong keys, tampering, reordered blocks, interruptions, time changes, a separate offline process and Qt drag and drop. The migration test uses temporary directories that may share a volume.
-
-## Legacy Windows vault
-
-Run `.\start.bat --legacy` only if you need the original DDC1 vault. It uses the current Windows user's DPAPI profile and may rotate the vault when opened. Export files from that mode before encrypting them with DDC2. The two formats are incompatible. After building, `demo.bat` runs the legacy sample in a separate temporary directory.
-
-See [the format and security notes](ARCHITECTURE.md) for details about the key schedule, recovery and failure modes.
-
-## License
-
-[MIT](LICENSE). Third-party dependencies retain their own licenses.
+[User guide](README_DDC3.md) · [DDC3 format](DDC3_FORMAT.md) · [DDC2 compatibility](DDC2_COMPATIBILITY.md) · [DDC2 format](ARCHITECTURE.md) · [Changelog](CHANGELOG_DDC3.md) · [MIT license](LICENSE)

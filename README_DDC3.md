@@ -1,6 +1,6 @@
 # DualDynamicCipher 3.0.0 · Minimal Black Edition
 
-Windows review build on the ddc3-development branch. The original DDC2 application, fixtures and entry points stay intact. For DDC3 use the scripts **inside ddc3**. Start with disposable samples and keep independent originals.
+Windows x64 release. [Download the executable](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.0.0/DualDynamicCipher-3.0.0.exe) or follow the source instructions below. The original DDC2 application, fixtures and entry points stay intact. For DDC3 use the scripts **inside ddc3**. Start with disposable samples and keep independent originals.
 
 ## Install and run
 
@@ -49,7 +49,7 @@ Build recompiles catalogs, runs the complete suite, creates a single Windows exe
 
 ## Guided Windows walkthrough
 
-Run the review build from a writable folder in PowerShell.
+Run the Windows executable from a writable folder in PowerShell.
 
 ~~~powershell
 .\dist\DualDynamicCipher-3.0.0.exe --walkthrough

@@ -1,4 +1,4 @@
-# 3.0.0 · Review candidate
+# 3.0.0 · Minimal Black Edition
 
 - Adds a versioned DDC3 container with encrypted filenames and lengths, fixed-size padded blocks and fresh per-file secrets.
 - Adds Argon2id wrapping, Windows user DPAPI and external DDK3 records with optional protected backups.
@@ -6,4 +6,4 @@
 - Adds Windows ACL checks, delete-pending temporary handles, no-overwrite publication and a recovery command for interrupted portable pairs.
 - Adds eight localized pages, two animated rings, live measurements, batch processing and cancellation.
 - Adds known-answer checks, JSON reports, Windows CI and a build gate. No changes to v2.0.0 or its public release.
-- This is an unsigned review build. Keep originals. See SECURITY_DDC3.md for remaining limitations.
+- This is an unsigned Windows x64 release. Keep originals. See SECURITY_DDC3.md for remaining limitations.

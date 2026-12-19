@@ -268,7 +268,7 @@
     </message>
     <message>
       <source>notice</source>
-      <translation>검토용 빌드입니다. 원본을 보관하세요. 외부 감사 전입니다.</translation>
+      <translation>원본을 보관하세요. 외부 감사 전입니다.</translation>
     </message>
     <message>
       <source>short</source>

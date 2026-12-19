@@ -268,7 +268,7 @@
     </message>
     <message>
       <source>notice</source>
-      <translation>Review build. Keep your originals. No independent audit.</translation>
+      <translation>Keep your originals. No independent audit.</translation>
     </message>
     <message>
       <source>short</source>

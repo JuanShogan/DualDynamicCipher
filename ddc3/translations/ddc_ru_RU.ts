@@ -268,7 +268,7 @@
     </message>
     <message>
       <source>notice</source>
-      <translation>Тестовая сборка. Сохраните оригиналы. Независимого аудита нет.</translation>
+      <translation>Сохраните оригиналы. Независимого аудита нет.</translation>
     </message>
     <message>
       <source>short</source>
