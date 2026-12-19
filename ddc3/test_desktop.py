@@ -154,4 +154,3 @@ class Desktop(unittest.TestCase):
         self.wait(lambda:not w.job)
         self.assertIn("untested",report.read_text())
         self.assertNotIn(key.stem,report.read_text())
-

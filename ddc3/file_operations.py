@@ -141,4 +141,3 @@ def recover(path, key, password="", progress=lambda n: None):
         fmt.decode(src, None, info, progress)
     os.rename(path, path.with_suffix(""))
     return path.with_suffix("")
-
