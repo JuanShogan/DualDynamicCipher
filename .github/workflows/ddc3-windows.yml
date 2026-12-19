@@ -1,0 +1,32 @@
+name: DDC3 Windows
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned requirements
+        run: python -m pip install -r ddc3/requirements.txt
+      - name: Run full suite, build and smoke test
+        shell: pwsh
+        run: |
+          $env:DDC_PYTHON = (Get-Command python.exe).Source
+          .\ddc3\build.bat
+          exit $LASTEXITCODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DDC3-windows-review
+          path: dist/DualDynamicCipher-3.0.0.exe*
+          if-no-files-found: error
+          retention-days: 7

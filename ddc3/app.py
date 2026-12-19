@@ -89,7 +89,7 @@ class Window(QWidget):
             bar.addWidget(btn)
         bar.addStretch()
         bar.addWidget(QLabel("DDC 3.0.0", objectName="muted"))
-        self.light = QLabel(objectName="green")
+        self.light = QLabel(wordWrap=True,objectName="green")
         bar.addWidget(self.light)
         body = QVBoxLayout()
         layout.addLayout(body, 1)
@@ -209,7 +209,7 @@ class Window(QWidget):
                 self.mode_change()
                 box.addWidget(self.button("encrypt", lambda:self.submit("encrypt"), "go"))
             else:
-                self.ident = QLabel(objectName="cyan")
+                self.ident = QLabel(wordWrap=True,objectName="cyan")
                 box.addWidget(self.ident)
                 files.changed.connect(self.probe)
                 self.field(box,"key","key")
@@ -247,8 +247,8 @@ class Window(QWidget):
         self.languages.currentIndexChanged.connect(self.translate)
         box.addWidget(self.languages)
         box = self.card(self.pages[7])
-        box.addWidget(QLabel("DualDynamicCipher 3.0.0   /   Minimal Black Edition",objectName="brand"))
-        box.addWidget(QLabel("JuanShogan   ·   MIT   ·   AES-256-GCM   /   Argon2id   /   HKDF-SHA-256"))
+        box.addWidget(QLabel("DualDynamicCipher 3.0.0   /   Minimal Black Edition",wordWrap=True,objectName="brand"))
+        box.addWidget(QLabel("JuanShogan   ·   MIT   ·   AES-256-GCM   /   Argon2id   /   HKDF-SHA-256",wordWrap=True))
         box.addWidget(self.label("notice","warn"))
         box.addWidget(self.label("explain"))
 
@@ -403,7 +403,10 @@ def main():
     w = Window()
     w.show()
     if demo:
-        QTimer.singleShot(1500,app.quit)
+        from .smoke import Smoke
+        smoke = Smoke(w, app)
+        smoke.start()
+        QTimer.singleShot(30000, lambda: app.exit(3))
     code = app.exec()
     w.dash.stop()
     return code
@@ -411,4 +414,6 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
 
