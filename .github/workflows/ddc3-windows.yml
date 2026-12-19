@@ -1,0 +1,40 @@
+name: DDC3 Windows
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install pinned requirements
+        run: python -m pip install -r ddc3/requirements.txt
+      - name: Run full suite, build and smoke test
+        shell: pwsh
+        run: |
+          $env:DDC_PYTHON = (Get-Command python.exe).Source
+          .\ddc3\build.bat
+          exit $LASTEXITCODE
+      - name: Exercise all eight pages in the packaged application
+        shell: pwsh
+        run: |
+          $env:QT_QPA_PLATFORM = "offscreen"
+          $p = Start-Process -FilePath .\dist\DualDynamicCipher-3.0.0.exe -ArgumentList "--walkthrough" -WorkingDirectory $env:RUNNER_TEMP -PassThru -Wait -WindowStyle Hidden
+          if ($p.ExitCode -ne 0) { throw "Walkthrough failed" }
+          $events = Get-Content "$env:RUNNER_TEMP/DDC3-review-*/verified.json" -Raw | ConvertFrom-Json
+          if (($events.page | Sort-Object -Unique).Count -ne 8 -or ($events.locale | Sort-Object -Unique).Count -ne 8) { throw "Incomplete coverage" }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: DDC3-windows-review
+          path: dist/DualDynamicCipher-3.0.0.exe*
+          if-no-files-found: error
+          retention-days: 7
