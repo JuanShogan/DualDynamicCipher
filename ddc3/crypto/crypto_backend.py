@@ -12,19 +12,25 @@ class CryptoBackend:
         return AESGCM(key)
 
     @classmethod
-    def encrypt_aead(cls, key: bytes, nonce: bytes, plaintext: bytes, aad: bytes) -> bytes:
+    def encrypt_aead(
+        cls, key: bytes, nonce: bytes, plaintext: bytes, aad: bytes
+    ) -> bytes:
         if len(nonce) != policy.NONCE:
             raise ValueError("nonce")
         return cls.cipher(key).encrypt(nonce, plaintext, aad)
 
     @classmethod
-    def decrypt_aead(cls, key: bytes, nonce: bytes, ciphertext: bytes, aad: bytes) -> bytes:
+    def decrypt_aead(
+        cls, key: bytes, nonce: bytes, ciphertext: bytes, aad: bytes
+    ) -> bytes:
         if len(nonce) != policy.NONCE:
             raise ValueError("nonce")
         return cls.cipher(key).decrypt(nonce, ciphertext, aad)
 
     @staticmethod
-    def derive_key(secret: bytes, salt: bytes, info: bytes, length: int = policy.KEY) -> bytes:
+    def derive_key(
+        secret: bytes, salt: bytes, info: bytes, length: int = policy.KEY
+    ) -> bytes:
         return HKDF(policy.HASH(), length, salt, info).derive(secret)
 
     @staticmethod

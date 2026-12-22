@@ -1,12 +1,11 @@
-import os
 import sys
 from pathlib import Path
 
-from PySide6.QtCore import Qt, QTimer, QSettings, QLocale, QDateTime, QThread, Signal
+from PySide6.QtCore import Qt, QTimer, QSettings, Signal
 from PySide6.QtWidgets import (
-    QApplication, QWidget, QVBoxLayout, QHBoxLayout, QGridLayout, QFrame, QScrollArea,
+    QApplication, QWidget, QVBoxLayout, QHBoxLayout, QFrame, QScrollArea,
     QStackedWidget, QPushButton, QLineEdit, QComboBox, QProgressBar, QLabel, QListWidget,
-    QFileDialog, QMessageBox, QPlainTextEdit, QSizePolicy
+    QFileDialog, QMessageBox
 )
 
 from .i18n import Translator, LANGS

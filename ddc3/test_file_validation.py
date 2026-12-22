@@ -16,3 +16,27 @@ class Validation(TestCase):
                     verify_handle(h,p.with_name("other"))
             finally:
                 h.Close()
+
+    def test_junction(self) -> None:
+        import _winapi
+        from .windows_io import local
+        with TemporaryDirectory() as t:
+            target,alias=Path(t)/"dir",Path(t)/"alias"
+            target.mkdir()
+            _winapi.CreateJunction(str(target),str(alias))
+            with self.assertRaises(ValueError):
+                local(alias/"sample")
+
+    def test_symlink(self) -> None:
+        from .windows_io import local
+        with TemporaryDirectory() as t:
+            target,alias=Path(t)/"file",Path(t)/"alias"
+            target.touch()
+            try:
+                alias.symlink_to(target)
+            except OSError as exc:
+                if exc.winerror==1314:
+                    self.skipTest("Windows symlink privilege unavailable")
+                raise
+            with self.assertRaises(ValueError):
+                local(alias)

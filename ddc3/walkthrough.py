@@ -42,7 +42,7 @@ def run(app, base):
             settings = QSettings(str(Path(tmp)/"demo.ini"), QSettings.IniFormat)
             settings.setValue("locale", "en_US")
             w = Viewer(settings)
-            w.setWindowTitle("DualDynamicCipher 3.0   /   Walkthrough")
+            w.setWindowTitle("DualDynamicCipher 3.1   /   Walkthrough")
             w.setWindowFlag(Qt.WindowDoesNotAcceptFocus)
             w.setAttribute(Qt.WA_TransparentForMouseEvents)
             w.setWindowFlag(Qt.WindowMaximizeButtonHint, False)

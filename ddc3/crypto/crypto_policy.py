@@ -1,4 +1,5 @@
 """Frozen DDC3 v1 constants. Future formats must supply a separate policy."""
+
 from typing import Final
 from cryptography.hazmat.primitives import hashes
 

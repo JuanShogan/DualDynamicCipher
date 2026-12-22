@@ -19,10 +19,12 @@ class Sampler(QThread):
         use = mem = None
         while not self.isInterruptionRequested():
             now = time.monotonic()
-            if now-last >= 1:
-                use, mem = monitor.sample(now-last)
+            if now - last >= 1:
+                use, mem = monitor.sample(now - last)
                 last = now
             t = time.time_ns()
             slot, lock, _ = pair.dynamic(self.seed or initial, t)
-            self.sample.emit((slot,len(lock),t//1000000,use,mem,int(now-start),now))
+            self.sample.emit(
+                (slot, len(lock), t // 1000000, use, mem, int(now - start), now)
+            )
             self.msleep(50)

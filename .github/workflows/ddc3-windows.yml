@@ -17,7 +17,19 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install pinned requirements
-        run: python -m pip install -r ddc3/requirements.txt
+        run: python -m pip install -r ddc3/requirements-dev.txt
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 732998aa0b571005a734cfc8eb07e03588aec267
+          path: baseline-v3
+          persist-credentials: false
+      - name: Cross-version Windows round trips
+        run: python tools/compatibility.py baseline-v3
+      - name: Static checks
+        run: |
+          python -m ruff check --select F,E9 ddc3 pair.py
+          if ($LASTEXITCODE) {exit 1}
+          python -m bandit -q -ll -r ddc3 pair.py
       - name: Run full suite, build and smoke test
         shell: pwsh
         run: |
@@ -28,13 +40,26 @@ jobs:
         shell: pwsh
         run: |
           $env:QT_QPA_PLATFORM = "offscreen"
-          $p = Start-Process -FilePath .\dist\DualDynamicCipher-3.0.0.exe -ArgumentList "--walkthrough" -WorkingDirectory $env:RUNNER_TEMP -PassThru -Wait -WindowStyle Hidden
+          $p = Start-Process -FilePath .\dist\DualDynamicCipher-3.1.0.exe -ArgumentList "--walkthrough" -WorkingDirectory $env:RUNNER_TEMP -PassThru -Wait -WindowStyle Hidden
           if ($p.ExitCode -ne 0) { throw "Walkthrough failed" }
           $events = Get-Content "$env:RUNNER_TEMP/DDC3-review-*/verified.json" -Raw | ConvertFrom-Json
           if (($events.page | Sort-Object -Unique).Count -ne 8 -or ($events.locale | Sort-Object -Unique).Count -ne 8) { throw "Incomplete coverage" }
+      - name: Verify candidate digests
+        run: ./tools/verify-release.ps1 -Candidate
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: DDC3-windows-review
-          path: dist/DualDynamicCipher-3.0.0.exe*
+          path: dist/
           if-no-files-found: error
           retention-days: 7
+  audit:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pip-audit==2.10.0
+      - run: python -m pip_audit --disable-pip --no-deps -r ddc3/requirements.txt

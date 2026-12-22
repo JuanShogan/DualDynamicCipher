@@ -50,7 +50,8 @@ class Desktop(unittest.TestCase):
         for i,code in enumerate(LANGS):
             self.w.languages.setCurrentIndex(i)
             self.assertEqual(self.w.lang.code,code)
-            entries=ET.parse(Path(__file__).parent/"translations"/f"ddc_{code}.ts")
+            # Checked-in Qt catalogs only.
+            entries=ET.parse(Path(__file__).parent/"translations"/f"ddc_{code}.ts")  # nosec B314
             for m in entries.findall(".//message"):
                 self.assertEqual(self.w.t(m.findtext("source")),m.findtext("translation"))
             for size in ((1024,680),(1280,800)):

@@ -1,4 +1,5 @@
 """CNG/TPM provider contract only. No production hardware support."""
+
 from typing import Protocol
 
 

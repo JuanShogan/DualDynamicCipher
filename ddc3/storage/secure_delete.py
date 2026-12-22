@@ -1,4 +1,5 @@
 """Request delete-on-close on our own handle only. No secure erase claim."""
+
 from typing import BinaryIO
 from ..windows_io import disposition
 from .recovery_manager import RecoveryManager, State

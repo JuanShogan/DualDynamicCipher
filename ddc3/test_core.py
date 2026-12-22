@@ -1,4 +1,3 @@
-import hashlib
 import os
 from pathlib import Path
 import subprocess
@@ -8,11 +7,9 @@ import unittest
 from unittest.mock import patch
 
 import pair
-import pywintypes
 from cryptography.exceptions import InvalidTag
 from . import file_operations as f, key_manager as km, ddc3_format as fmt
 from .metadata import safe
-from .jobs import Job
 from .security_center import checks
 
 PW = "example only 12345"

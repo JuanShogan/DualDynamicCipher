@@ -19,3 +19,5 @@ Sprint 3 — Validate Windows handle paths and track staged publication and reco
 Sprint 4 — Verify vault backups and add opt-in streaming rotation to new files
 
 Sprint 5 — Separate monitoring and add versioned allowlisted security diagnostics
+
+Sprint 6 — See VERIFICATION_31.md for local test, build and release gates.

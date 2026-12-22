@@ -8,7 +8,7 @@ from .crypto.crypto_policy import BLOCK, MAX_SIZE, MAX_ENVELOPE, META, TAG, WRAP
 from .crypto.nonce_policy import nonce as nonce
 import pair
 from . import key_manager as km
-from .key_manager import require, Fault
+from .key_manager import require
 
 def validate_header(prefix: bytes) -> tuple[int, bytes]:
     require(len(prefix) == 22 and prefix[:5] == b"DDC3\x01"
