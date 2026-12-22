@@ -49,8 +49,11 @@ def blocks(size):
 def read_pair(stream, keyfile):
     header = stream.read(HEAD.size)
     tag = stream.read(32)
-    with Path(keyfile).open("rb") as f:
-        key = f.read(53)
+    if hasattr(keyfile, "read"):
+        key = keyfile.read(53)
+    else:
+        with Path(keyfile).open("rb") as f:
+            key = f.read(53)
     if len(header) != HEAD.size or len(key) != 52 or key[:4] != b"DDK2":
         raise ValueError("Invalid format. Choose a DDC2 and DDK2 pair.")
     magic, uid, size = HEAD.unpack(header)

@@ -15,6 +15,31 @@ def nonce(i):
     return i.to_bytes(12, "big")
 
 
+def validate_header(prefix: bytes) -> tuple[int, bytes]:
+    require(len(prefix) == 22 and prefix[:5] == b"DDC3\x01"
+            and prefix[5] in (1, 2, 3), "format")
+    return prefix[5], prefix[6:]
+
+
+def validate_envelope(mode: int, length: bytes) -> int:
+    require(len(length) == 2)
+    n = int.from_bytes(length, "big")
+    require((mode == km.PASSWORD and n == 76) or
+            (mode == km.WINDOWS and 0 < n <= 4096) or
+            (mode == km.PORTABLE and n == 0))
+    return n
+
+
+def validate_block_count(size: int) -> int:
+    require(type(size) is int and 0 <= size < 2**64)
+    return pair.blocks(size)
+
+
+def validate_ciphertext_length(total: int, envelope: int) -> None:
+    count, tail = divmod(total - (24 + envelope + 32 + 1040), BLOCK + 16)
+    require(not tail and 1 <= count <= pair.blocks(2**64 - 1))
+
+
 def identify(path):
     with source(path) as f:
         p = f.read(22)
@@ -33,7 +58,7 @@ def encode(src, out, name, size, mode, password, uid, master, progress):
     meta = AESGCM(km.derive(master, uid, b"meta")).encrypt(nonce(0), pack(name, size), header)
     out.write(header + km.tag(master, uid, b"header", header) + meta)
     cipher = AESGCM(km.derive(master, uid, b"data"))
-    count = pair.blocks(size)
+    count = validate_block_count(size)
     for i in range(count):
         n = min(BLOCK, size - BLOCK*i)
         chunk = src.read(n)
@@ -47,14 +72,11 @@ def encode(src, out, name, size, mode, password, uid, master, progress):
 def parse(src, key, password):
     from .metadata import unpack
     prefix = src.read(22)
-    require(len(prefix) == 22 and prefix[:5] == b"DDC3\x01", "format")
-    uid, mode = prefix[6:], prefix[5]
+    mode, uid = validate_header(prefix)
     length = src.read(2)
-    n = int.from_bytes(length, "big")
-    require(len(length) == 2 and n <= 4096)
-    require((mode == km.PASSWORD and n == 76) or
-            (mode == km.WINDOWS and n > 0) or
-            (mode == km.PORTABLE and n == 0))
+    n = validate_envelope(mode, length)
+    total = os.fstat(src.fileno()).st_size
+    validate_ciphertext_length(total, n)
     env = src.read(n)
     require(len(env) == n)
     header = prefix + length + env
@@ -68,14 +90,14 @@ def parse(src, key, password):
         src.read(32), km.tag(secret, uid, b"header", header)))
     meta = src.read(1040)
     name, size = unpack(AESGCM(km.derive(secret, uid, b"meta")).decrypt(nonce(0), meta, header))
-    require(os.fstat(src.fileno()).st_size == src.tell() + pair.blocks(size)*(BLOCK+16))
+    require(os.fstat(src.fileno()).st_size == src.tell() + validate_block_count(size)*(BLOCK+16))
     return name, size, header+meta, km.derive(secret, uid, b"data"), km.derive(secret, uid, b"monitor")
 
 
 def decode(src, out, info, progress):
     _, size, aad, key, _ = info
     cipher = AESGCM(key)
-    count = pair.blocks(size)
+    count = validate_block_count(size)
     for i in range(count):
         iv = nonce(i)
         chunk = cipher.decrypt(iv, src.read(BLOCK+16), aad + iv)

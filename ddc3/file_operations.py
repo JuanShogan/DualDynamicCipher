@@ -108,8 +108,8 @@ def decrypt(path, folder, key=None, password="", name="", progress=lambda n: Non
         if magic == b"DDC2":
             km.require(key, "needkey")
             try:
-                with source(key):
-                    h, size, k, seed = pair.read_pair(src, key)
+                with source(key) as stream:
+                    h, size, k, seed = pair.read_pair(src, stream)
             except ValueError:
                 raise km.Fault("badkey") from None
             dest = Path(folder) / safe(name or ("restored-" + path.stem))
