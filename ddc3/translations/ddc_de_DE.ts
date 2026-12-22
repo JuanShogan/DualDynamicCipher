@@ -406,5 +406,9 @@
       <source>dependencies</source>
       <translation>Abhängigkeitsversionen</translation>
     </message>
+    <message>
+      <source>portable_notice</source>
+      <translation>Im portablen Modus schützt das Passwort nur die Sicherungskopie. Mit dem ungeschützten Originalschlüssel lässt sich die Datei weiterhin entschlüsseln.</translation>
+    </message>
   </context>
 </TS>

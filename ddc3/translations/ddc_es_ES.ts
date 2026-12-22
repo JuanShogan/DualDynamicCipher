@@ -406,5 +406,9 @@
       <source>dependencies</source>
       <translation>Versiones de dependencias</translation>
     </message>
+    <message>
+      <source>portable_notice</source>
+      <translation>En modo portátil, la contraseña solo protege la copia de seguridad. La clave original sin proteger sigue permitiendo descifrar el archivo.</translation>
+    </message>
   </context>
 </TS>

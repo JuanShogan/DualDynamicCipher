@@ -166,3 +166,16 @@ class Desktop(unittest.TestCase):
         self.assertEqual(w.result[0],"invalid")
         self.assertIsNone(w.vault_info)
         self.assertEqual(w.vinfo.text(),"")
+
+    def test_portable_diagnostic(self) -> None:
+        w = self.w
+        w.goto(5)
+        for status in ("warning", "passok", "untested"):
+            w.report = {"protection": status}
+            w.refresh()
+            self.assertEqual(w.portable_notice.isVisible(), status == "warning")
+            if status == "warning":
+                for i in range(w.languages.count()):
+                    w.languages.setCurrentIndex(i)
+                    self.assertNotIn(w.portable_notice.text(), ("", "portable_notice"))
+                    self.assertTrue(w.portable_notice.isVisible())

@@ -406,5 +406,9 @@
       <source>dependencies</source>
       <translation>종속성 버전</translation>
     </message>
+    <message>
+      <source>portable_notice</source>
+      <translation>휴대용 모드에서는 비밀번호가 백업 사본만 보호합니다. 암호화하지 않은 원본 키와 암호화된 파일이 있으면 여전히 복호화할 수 있습니다.</translation>
+    </message>
   </context>
 </TS>

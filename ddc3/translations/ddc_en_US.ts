@@ -406,5 +406,9 @@
       <source>dependencies</source>
       <translation>Dependency versions</translation>
     </message>
+    <message>
+      <source>portable_notice</source>
+      <translation>Portable mode: a password protects only the backup copy. Anyone with the original raw key and the encrypted file can still decrypt it.</translation>
+    </message>
   </context>
 </TS>

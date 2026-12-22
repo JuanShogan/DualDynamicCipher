@@ -406,5 +406,9 @@
       <source>dependencies</source>
       <translation>依赖版本</translation>
     </message>
+    <message>
+      <source>portable_notice</source>
+      <translation>便携模式下，密码仅保护备份副本。持有原始未加密密钥和密文的人仍可解密。</translation>
+    </message>
   </context>
 </TS>

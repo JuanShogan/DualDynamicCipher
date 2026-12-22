@@ -406,5 +406,9 @@
       <source>dependencies</source>
       <translation>Версии зависимостей</translation>
     </message>
+    <message>
+      <source>portable_notice</source>
+      <translation>В переносном режиме пароль защищает только резервную копию. Исходный ключ без пароля по-прежнему позволяет расшифровать файл.</translation>
+    </message>
   </context>
 </TS>

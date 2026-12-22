@@ -236,6 +236,8 @@ class Window(QWidget):
             self.row(box,self.label(k),val)
             val.setAlignment(Qt.AlignRight)
             self.checks[k] = val
+        self.portable_notice = self.label("portable_notice", "warn")
+        box.addWidget(self.portable_notice)
         self.row(box,self.button("check",lambda:self.submit("check"),"go"),
                  self.button("report",self.save_report))
         box = self.card(self.pages[6])
@@ -316,6 +318,7 @@ class Window(QWidget):
         if self.vault_info:
             uid,mode,state = self.vault_info
             self.vinfo.setText(f"ID  {uid}   /   {self.t(MODES[mode-1])}   /   {self.t(state)}")
+        self.portable_notice.setVisible(self.report.get("protection") == "warning")
         for k,obj in self.checks.items():
             status = self.report.get(k,"untested")
             obj.setText(self.t(status))

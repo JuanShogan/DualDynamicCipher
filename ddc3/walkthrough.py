@@ -161,6 +161,15 @@ def exercise(w, evidence, events):
         check(seed==w.dash.worker.seed and w.auth=="passok", "seed mismatch")
         capture(f"0{2*mode+1}-decrypt-{folder}", sha256=verify(name,sample))
         yield 1400
+        visit(5)
+        yield from action("check")
+        expected = {k: "passok" for k in w.checks}
+        if mode == 3:
+            expected["protection"] = "warning"
+        check(w.report == expected, "mode diagnostics")
+        check(w.portable_notice.isVisible() == (mode == 3), "portable warning")
+        capture(f"0{2*mode+1}b-security-{folder}", checks=w.report)
+        yield 1600
 
     visit(3)
     first = reading()
@@ -177,7 +186,10 @@ def exercise(w, evidence, events):
     capture("10-vault")
     yield 1200
     yield from action("export")
-    check(Path(w.result[1]).read_bytes()==key.read_bytes(),"backup")
+    backup = Path(w.result[1])
+    check(backup.read_bytes()==key.read_bytes(),"backup")
+    capture("10b-backup")
+    yield 1100
     field("new",PASSWORD)
     field("repeat",PASSWORD)
     yield from action("protect")
@@ -186,7 +198,18 @@ def exercise(w, evidence, events):
     capture("11-vault-protected")
     yield 1500
     yield from select(data,3)
+    field("key",backup)
+    field("name","copy.bin")
+    yield from action("decrypt")
+    capture("11b-unlock-copy",sha256=verify("copy.bin",sample))
+    yield 1100
     field("key",wrapped)
+    field("name","backup.bin")
+    field("open","Wrong test passphrase")
+    yield from action("decrypt","invalid")
+    check(not Path("Restored/backup.bin").exists(), "wrong backup password published")
+    capture("11c-reject-backup")
+    yield 1100
     field("open",PASSWORD)
     field("name","backup.bin")
     yield from action("decrypt")
@@ -197,7 +220,13 @@ def exercise(w, evidence, events):
     check(w.report["protection"]=="warning" and w.report["integrity"]=="passok"
           and "fail" not in w.report.values(),"diagnostics")
     yield from action("report",dest="checks.json")
-    check(json.loads(Path("checks.json").read_text())["checks"]==w.report,"report")
+    raw = Path("checks.json").read_text()
+    report = json.loads(raw)
+    check(report["checks"] == w.report and report["version"] == "3.1.0", "report")
+    check(report["details"]["protection"]["status"] == "WARNING"
+          and report["details"]["integrity"]["status"] == "PASS", "report status")
+    check(not any(value in raw for value in (PASSWORD,key.stem,key.read_bytes().hex())),
+          "sensitive report field")
     capture("13-security",checks=w.report)
     yield 1800
     visit(6)
