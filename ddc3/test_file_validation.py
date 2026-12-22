@@ -40,3 +40,16 @@ class Validation(TestCase):
                 raise
             with self.assertRaises(ValueError):
                 local(alias)
+
+    def test_dos_alias(self) -> None:
+        import win32api
+        from .windows_io import local, source
+        with TemporaryDirectory() as t:
+            folder = Path(t)/"long temporary folder"
+            folder.mkdir()
+            sample = folder/"public sample.txt"
+            sample.write_bytes(b"test")
+            alias = Path(win32api.GetShortPathName(str(folder)))
+            self.assertEqual(local(alias/"output"),Path(win32api.GetLongPathName(str(folder)))/"output")
+            with source(alias/sample.name) as stream:
+                self.assertEqual(stream.read(),b"test")

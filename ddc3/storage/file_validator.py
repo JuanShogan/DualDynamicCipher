@@ -2,6 +2,7 @@ import os
 import stat
 from pathlib import Path
 import win32file as wf
+import win32api
 
 
 def verify_handle(handle: object, expected: Path) -> None:
@@ -38,4 +39,6 @@ def local(path: str | Path) -> Path:
         except FileNotFoundError:
             if part != path:
                 raise
-    return path
+            # Expand DOS aliases before opening, never resolve links after opening.
+            return Path(win32api.GetLongPathName(str(path.parent))) / path.name
+    return Path(win32api.GetLongPathName(str(path)))
