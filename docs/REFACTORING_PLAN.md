@@ -15,3 +15,5 @@ Sprint 1 — Use validated DDK2 streams and bound DDC3 records before key work
 Sprint 2 — Freeze v1 policy and isolate library primitives with public vectors
 
 Sprint 3 — Validate Windows handle paths and track staged publication and recovery
+
+Sprint 4 — Verify vault backups and add opt-in streaming rotation to new files

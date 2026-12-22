@@ -33,7 +33,7 @@ def kek(password, salt):
 def wrap(prefix, secret, password):
     require(len(secret) == 32 and len(prefix) == 22)
     if prefix[5] == PASSWORD:
-        require(len(password) >= 12 and not password.isspace(), "short")
+        require(isinstance(password,str) and 12 <= len(password) <= 32767 and not password.isspace(), "short")
         salt, nonce = os.urandom(16), os.urandom(12)
         return salt + nonce + backend.cipher(kek(password, salt)).encrypt(nonce, secret, prefix)
     if prefix[5] == WINDOWS:
@@ -51,9 +51,11 @@ def unwrap(prefix, body, password):
         cipher = backend.cipher(kek(password, body[:16]))
         return cipher.decrypt(body[16:28], body[28:], prefix)
     try:
-        return win32crypt.CryptUnprotectData(body, prefix, None, None, 1)[1]
+        result = win32crypt.CryptUnprotectData(body, prefix, None, None, 1)[1]
     except Exception:
         raise Fault("account") from None
+    require(len(result)==policy.KEY, "badkey")
+    return result
 
 
 _RAW = object()
@@ -75,6 +77,10 @@ def load(path, password=""):
     require(path, "needkey")
     with source(path) as f:
         raw = f.read(policy.MAX_RECORD+1)
+    return verify_record(raw,password)
+
+
+def verify_record(raw: bytes, password: str = "") -> tuple[bytes, bytes, int, bytes]:
     require(raw[:5] == b"DDK3\x01" and len(raw) in (86, 130), "badkey")
     uid, mode, body = raw[6:22], raw[5], raw[22:-32]
     require((mode, len(body)) in ((PASSWORD, 76), (PORTABLE, 32)), "badkey")

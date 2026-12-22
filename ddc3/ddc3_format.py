@@ -90,6 +90,12 @@ def parse(src, key, password):
 
 
 def decode(src, out, info, progress):
+    for chunk in authenticated_chunks(src, info, progress):
+        if out is not None and out.write(chunk) != len(chunk):
+            raise OSError("short write")
+
+
+def authenticated_chunks(src, info, progress):
     _, size, aad, key, _ = info
     cipher = CryptoBackend.cipher(key)
     count = validate_block_count(size)
@@ -98,7 +104,6 @@ def decode(src, out, info, progress):
         chunk = cipher.decrypt(iv, src.read(BLOCK+TAG), aad + iv)
         n = min(BLOCK, size - BLOCK*i)
         require(len(chunk) == BLOCK and not any(chunk[n:]))
-        if out is not None:
-            out.write(chunk[:n])
+        yield chunk[:n]
         progress((i+1)*99//count)
     require(not src.read(1))
