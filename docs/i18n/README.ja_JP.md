@@ -4,9 +4,9 @@
 
 Windows でファイルをオフライン暗号化できます。ファイルごとにパスフレーズ、Windows ユーザー、ポータブル鍵を選べます。原本はそのまま残り、DDC2 のファイルも復号できます。
 
-3.1 では鍵のバックアップと鍵更新後のファイルを保存前に検証します。セキュリティセンターは Argon2id と依存関係のバージョンも確認します。画面は 3.1 です。署名が完了するまで、Windows 版のダウンロードは前の安定版です。 [3.1.0](../../RELEASE_NOTES.md) · [PR #2](../../docs/PR2_SECURITY_REVIEW.md)
+3.1 では鍵のバックアップと鍵更新後のファイルを保存前に検証します。セキュリティセンターは Argon2id と依存関係のバージョンも確認します。 [3.1.0](../../RELEASE_NOTES.md) · [PR #2](../../docs/PR2_SECURITY_REVIEW.md)
 
-**[Windows x64 版をダウンロード · 3.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.0.0/DualDynamicCipher-3.0.0.exe)** · [SHA-256](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.0.0/DualDynamicCipher-3.0.0.exe.sha256) · [リリースノート](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v3.0.0) · [旧バージョン · v2.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v2.0.0)
+**[Windows x64 版をダウンロード · 3.1.0](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.1.0/DualDynamicCipher-3.1.0.exe)** · [SBOM](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.1.0/sbom.json) · [SHA-256](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.1.0/DualDynamicCipher-3.1.0.exe.sha256) · [リリースノート](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v3.1.0) · [v3.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v3.0.0) · [v2.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v2.0.0)
 
 ![ホーム](../screenshots/v3.1/ja_JP/home.png)
 
@@ -15,7 +15,7 @@ Windows でファイルをオフライン暗号化できます。ファイルご
 単体の EXE は未署名で、Python のインストールは不要です。EXE と SHA-256 ファイルを同じフォルダーに保存し、そこで PowerShell を開きます。
 
 ```powershell
-$exe = '.\DualDynamicCipher-3.0.0.exe'
+$exe = '.\DualDynamicCipher-3.1.0.exe'
 $expected = (Get-Content "$exe.sha256" -Raw).Split(' ')[0]
 (Get-FileHash $exe -Algorithm SHA256).Hash -eq $expected
 ```
@@ -73,7 +73,7 @@ cd DualDynamicCipher
 
 - テスト · `.\ddc3\test.bat`
 - ビルド · `.\ddc3\build.bat`
-- 隔離デモ · `.\DualDynamicCipher-3.0.0.exe --walkthrough`
+- 隔離デモ · `.\DualDynamicCipher-3.1.0.exe --walkthrough`
 
 独立したセキュリティ監査は未実施です。信頼できるローカルフォルダーを使い、バックアップを別に保管してください。以下の資料は英語です。
 

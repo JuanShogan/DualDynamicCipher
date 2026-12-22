@@ -4,9 +4,9 @@
 
 Шифруйте файлы в Windows без подключения к сети. Для каждого файла можно выбрать парольную фразу, профиль Windows или переносной ключ. DDC3 сохраняет оригиналы и умеет расшифровывать пары файлов DDC2.
 
-Версия 3.1 проверяет резервные копии ключей и файлы после смены ключа перед сохранением. Центр безопасности также проверяет Argon2id и версии зависимостей. На снимках показана версия 3.1. До подписания для Windows доступна предыдущая стабильная версия. [3.1.0](../../RELEASE_NOTES.md) · [PR #2](../../docs/PR2_SECURITY_REVIEW.md)
+Версия 3.1 проверяет резервные копии ключей и файлы после смены ключа перед сохранением. Центр безопасности также проверяет Argon2id и версии зависимостей. [3.1.0](../../RELEASE_NOTES.md) · [PR #2](../../docs/PR2_SECURITY_REVIEW.md)
 
-**[Скачать для Windows x64 · 3.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.0.0/DualDynamicCipher-3.0.0.exe)** · [SHA-256](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.0.0/DualDynamicCipher-3.0.0.exe.sha256) · [Описание выпуска](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v3.0.0) · [Предыдущая версия · v2.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v2.0.0)
+**[Скачать для Windows x64 · 3.1.0](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.1.0/DualDynamicCipher-3.1.0.exe)** · [SBOM](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.1.0/sbom.json) · [SHA-256](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.1.0/DualDynamicCipher-3.1.0.exe.sha256) · [Описание выпуска](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v3.1.0) · [v3.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v3.0.0) · [v2.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v2.0.0)
 
 ![Главная](../screenshots/v3.1/ru_RU/home.png)
 
@@ -15,7 +15,7 @@
 Программа не имеет цифровой подписи и работает без установки Python. Сохраните EXE и файл SHA-256 в одной папке и откройте в ней PowerShell.
 
 ```powershell
-$exe = '.\DualDynamicCipher-3.0.0.exe'
+$exe = '.\DualDynamicCipher-3.1.0.exe'
 $expected = (Get-Content "$exe.sha256" -Raw).Split(' ')[0]
 (Get-FileHash $exe -Algorithm SHA256).Hash -eq $expected
 ```
@@ -73,7 +73,7 @@ cd DualDynamicCipher
 
 - Тесты · `.\ddc3\test.bat`
 - Сборка · `.\ddc3\build.bat`
-- Изолированная демонстрация · `.\DualDynamicCipher-3.0.0.exe --walkthrough`
+- Изолированная демонстрация · `.\DualDynamicCipher-3.1.0.exe --walkthrough`
 
 Независимый аудит безопасности не проводился. Используйте доверенные локальные папки и храните отдельные резервные копии. Документы ниже написаны на английском языке.
 

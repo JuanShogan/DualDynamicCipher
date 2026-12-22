@@ -4,9 +4,9 @@
 
 Windows 离线文件加密工具。每个文件可选择密码、Windows 用户或便携密钥保护。DDC3 保留原件，也能解密 DDC2 的文件对。
 
-3.1 会验证密钥备份，并在保存轮换后的文件前逐块核对内容。安全中心新增 Argon2id 和依赖版本检查。下方截图来自 3.1，签名完成前 Windows 下载仍指向上一稳定版。 [3.1.0](../../RELEASE_NOTES.md) · [PR #2](../../docs/PR2_SECURITY_REVIEW.md)
+3.1 会验证密钥备份，并在保存轮换后的文件前逐块核对内容。安全中心新增 Argon2id 和依赖版本检查。 [3.1.0](../../RELEASE_NOTES.md) · [PR #2](../../docs/PR2_SECURITY_REVIEW.md)
 
-**[下载 Windows x64 版 · 3.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.0.0/DualDynamicCipher-3.0.0.exe)** · [SHA-256](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.0.0/DualDynamicCipher-3.0.0.exe.sha256) · [发行说明](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v3.0.0) · [历史版本 · v2.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v2.0.0)
+**[下载 Windows x64 版 · 3.1.0](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.1.0/DualDynamicCipher-3.1.0.exe)** · [SBOM](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.1.0/sbom.json) · [SHA-256](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.1.0/DualDynamicCipher-3.1.0.exe.sha256) · [发行说明](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v3.1.0) · [v3.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v3.0.0) · [v2.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v2.0.0)
 
 ![首页](../screenshots/v3.1/zh_CN/home.png)
 
@@ -15,7 +15,7 @@ Windows 离线文件加密工具。每个文件可选择密码、Windows 用户�
 独立 EXE 无需安装 Python，尚未进行数字签名。将程序和 SHA-256 校验文件下载到同一目录，在该目录打开 PowerShell 执行以下命令。
 
 ```powershell
-$exe = '.\DualDynamicCipher-3.0.0.exe'
+$exe = '.\DualDynamicCipher-3.1.0.exe'
 $expected = (Get-Content "$exe.sha256" -Raw).Split(' ')[0]
 (Get-FileHash $exe -Algorithm SHA256).Hash -eq $expected
 ```
@@ -73,7 +73,7 @@ cd DualDynamicCipher
 
 - 测试 · `.\ddc3\test.bat`
 - 构建 · `.\ddc3\build.bat`
-- 隔离演示 · `.\DualDynamicCipher-3.0.0.exe --walkthrough`
+- 隔离演示 · `.\DualDynamicCipher-3.1.0.exe --walkthrough`
 
 本项目未经独立安全审计。请使用可信的本地目录，保留独立备份。以下技术文档为英文。
 

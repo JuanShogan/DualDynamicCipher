@@ -4,9 +4,9 @@
 
 Dateien unter Windows offline verschlüsseln. Wählen Sie für jede Datei eine Passphrase, Ihr Windows-Profil oder einen portablen Schlüssel. DDC3 behält das Original und kann auch bestehende DDC2-Dateipaare entschlüsseln.
 
-Version 3.1 prüft Schlüsselsicherungen und Dateien nach dem Schlüsselwechsel vor dem Speichern. Das Sicherheitscenter prüft auch Argon2id und die Versionen der Abhängigkeiten. Die Bilder zeigen Version 3.1. Bis zur Signierung verweist der Windows-Download auf die vorherige stabile Version. [3.1.0](../../RELEASE_NOTES.md) · [PR #2](../../docs/PR2_SECURITY_REVIEW.md)
+Version 3.1 prüft Schlüsselsicherungen und Dateien nach dem Schlüsselwechsel vor dem Speichern. Das Sicherheitscenter prüft auch Argon2id und die Versionen der Abhängigkeiten. [3.1.0](../../RELEASE_NOTES.md) · [PR #2](../../docs/PR2_SECURITY_REVIEW.md)
 
-**[Für Windows x64 herunterladen · 3.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.0.0/DualDynamicCipher-3.0.0.exe)** · [SHA-256](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.0.0/DualDynamicCipher-3.0.0.exe.sha256) · [Versionshinweise](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v3.0.0) · [Vorgängerversion · v2.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v2.0.0)
+**[Für Windows x64 herunterladen · 3.1.0](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.1.0/DualDynamicCipher-3.1.0.exe)** · [SBOM](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.1.0/sbom.json) · [SHA-256](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.1.0/DualDynamicCipher-3.1.0.exe.sha256) · [Versionshinweise](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v3.1.0) · [v3.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v3.0.0) · [v2.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v2.0.0)
 
 ![Start](../screenshots/v3.1/de_DE/home.png)
 
@@ -15,7 +15,7 @@ Version 3.1 prüft Schlüsselsicherungen und Dateien nach dem Schlüsselwechsel 
 Die eigenständige EXE ist nicht signiert und benötigt kein Python. Speichern Sie die EXE und die SHA-256-Datei im selben Ordner. Öffnen Sie dort PowerShell.
 
 ```powershell
-$exe = '.\DualDynamicCipher-3.0.0.exe'
+$exe = '.\DualDynamicCipher-3.1.0.exe'
 $expected = (Get-Content "$exe.sha256" -Raw).Split(' ')[0]
 (Get-FileHash $exe -Algorithm SHA256).Hash -eq $expected
 ```
@@ -73,7 +73,7 @@ cd DualDynamicCipher
 
 - Tests · `.\ddc3\test.bat`
 - Erstellen · `.\ddc3\build.bat`
-- Isolierte Demo · `.\DualDynamicCipher-3.0.0.exe --walkthrough`
+- Isolierte Demo · `.\DualDynamicCipher-3.1.0.exe --walkthrough`
 
 Es liegt kein unabhängiges Sicherheitsaudit vor. Verwenden Sie vertrauenswürdige lokale Ordner und getrennte Sicherungskopien. Die folgenden Dokumente sind auf Englisch.
 

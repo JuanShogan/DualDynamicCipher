@@ -4,9 +4,9 @@
 
 Chiffrez vos fichiers hors ligne sous Windows. Pour chaque fichier, choisissez une phrase secrète, votre profil Windows ou une clé portable. DDC3 conserve les originaux et déchiffre aussi les paires DDC2.
 
-La version 3.1 vérifie les sauvegardes de clés et les fichiers après rotation avant leur enregistrement. Le centre de sécurité contrôle aussi Argon2id et les versions des dépendances. Les captures montrent la version 3.1. En attendant la signature, le téléchargement Windows reste celui de la version stable précédente. [3.1.0](../../RELEASE_NOTES.md) · [PR #2](../../docs/PR2_SECURITY_REVIEW.md)
+La version 3.1 vérifie les sauvegardes de clés et les fichiers après rotation avant leur enregistrement. Le centre de sécurité contrôle aussi Argon2id et les versions des dépendances. [3.1.0](../../RELEASE_NOTES.md) · [PR #2](../../docs/PR2_SECURITY_REVIEW.md)
 
-**[Télécharger pour Windows x64 · 3.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.0.0/DualDynamicCipher-3.0.0.exe)** · [SHA-256](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.0.0/DualDynamicCipher-3.0.0.exe.sha256) · [Notes de version](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v3.0.0) · [Version précédente · v2.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v2.0.0)
+**[Télécharger pour Windows x64 · 3.1.0](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.1.0/DualDynamicCipher-3.1.0.exe)** · [SBOM](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.1.0/sbom.json) · [SHA-256](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.1.0/DualDynamicCipher-3.1.0.exe.sha256) · [Notes de version](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v3.1.0) · [v3.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v3.0.0) · [v2.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v2.0.0)
 
 ![Accueil](../screenshots/v3.1/fr_FR/home.png)
 
@@ -15,7 +15,7 @@ La version 3.1 vérifie les sauvegardes de clés et les fichiers après rotation
 L’exécutable autonome est non signé et ne nécessite pas Python. Enregistrez le programme et le fichier SHA-256 dans le même dossier, puis ouvrez PowerShell dans ce dossier.
 
 ```powershell
-$exe = '.\DualDynamicCipher-3.0.0.exe'
+$exe = '.\DualDynamicCipher-3.1.0.exe'
 $expected = (Get-Content "$exe.sha256" -Raw).Split(' ')[0]
 (Get-FileHash $exe -Algorithm SHA256).Hash -eq $expected
 ```
@@ -73,7 +73,7 @@ cd DualDynamicCipher
 
 - Tests · `.\ddc3\test.bat`
 - Compilation · `.\ddc3\build.bat`
-- Démonstration isolée · `.\DualDynamicCipher-3.0.0.exe --walkthrough`
+- Démonstration isolée · `.\DualDynamicCipher-3.1.0.exe --walkthrough`
 
 Le projet n’a pas fait l’objet d’un audit de sécurité indépendant. Utilisez des dossiers locaux fiables et conservez des sauvegardes séparées. Les documents suivants sont en anglais.
 

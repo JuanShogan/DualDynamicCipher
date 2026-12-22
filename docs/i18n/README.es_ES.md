@@ -4,9 +4,9 @@
 
 Cifra archivos sin conexión en Windows. Para cada archivo puedes elegir una frase de contraseña, tu perfil de Windows o una clave portátil. DDC3 conserva el original y también descifra archivos de DDC2.
 
-La versión 3.1 verifica las copias de las claves y los archivos tras la rotación antes de guardarlos. El centro de seguridad también comprueba Argon2id y las versiones de las dependencias. Las capturas muestran la versión 3.1. Hasta que se firme, la descarga de Windows corresponde a la versión estable anterior. [3.1.0](../../RELEASE_NOTES.md) · [PR #2](../../docs/PR2_SECURITY_REVIEW.md)
+La versión 3.1 verifica las copias de las claves y los archivos tras la rotación antes de guardarlos. El centro de seguridad también comprueba Argon2id y las versiones de las dependencias. [3.1.0](../../RELEASE_NOTES.md) · [PR #2](../../docs/PR2_SECURITY_REVIEW.md)
 
-**[Descargar para Windows x64 · 3.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.0.0/DualDynamicCipher-3.0.0.exe)** · [SHA-256](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.0.0/DualDynamicCipher-3.0.0.exe.sha256) · [Notas de la versión](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v3.0.0) · [Versión anterior · v2.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v2.0.0)
+**[Descargar para Windows x64 · 3.1.0](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.1.0/DualDynamicCipher-3.1.0.exe)** · [SBOM](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.1.0/sbom.json) · [SHA-256](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.1.0/DualDynamicCipher-3.1.0.exe.sha256) · [Notas de la versión](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v3.1.0) · [v3.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v3.0.0) · [v2.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v2.0.0)
 
 ![Inicio](../screenshots/v3.1/es_ES/home.png)
 
@@ -15,7 +15,7 @@ La versión 3.1 verifica las copias de las claves y los archivos tras la rotaci�
 El ejecutable no está firmado y funciona sin instalar Python. Guarda el EXE y el archivo SHA-256 en la misma carpeta y abre PowerShell allí.
 
 ```powershell
-$exe = '.\DualDynamicCipher-3.0.0.exe'
+$exe = '.\DualDynamicCipher-3.1.0.exe'
 $expected = (Get-Content "$exe.sha256" -Raw).Split(' ')[0]
 (Get-FileHash $exe -Algorithm SHA256).Hash -eq $expected
 ```
@@ -73,7 +73,7 @@ cd DualDynamicCipher
 
 - Pruebas · `.\ddc3\test.bat`
 - Compilación · `.\ddc3\build.bat`
-- Demostración aislada · `.\DualDynamicCipher-3.0.0.exe --walkthrough`
+- Demostración aislada · `.\DualDynamicCipher-3.1.0.exe --walkthrough`
 
 El proyecto no ha pasado una auditoría de seguridad independiente. Usa carpetas locales de confianza y mantén copias separadas. Los siguientes documentos están en inglés.
 

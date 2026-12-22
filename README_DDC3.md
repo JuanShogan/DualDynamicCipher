@@ -1,6 +1,6 @@
 # DualDynamicCipher 3.1.0 · Professional Security Edition
 
-Previous stable Windows x64 release. [Download the executable](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.0.0/DualDynamicCipher-3.0.0.exe) or follow the source instructions below. The original DDC2 application, fixtures and entry points stay intact. For DDC3 use the scripts **inside ddc3**. Start with disposable samples and keep independent originals.
+Unsigned Windows x64 release. [Download the executable](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.1.0/DualDynamicCipher-3.1.0.exe) or follow the source instructions below. The original DDC2 application, fixtures and entry points stay intact. For DDC3 use the scripts **inside ddc3**. Start with disposable samples and keep independent originals.
 
 ## Install and run
 

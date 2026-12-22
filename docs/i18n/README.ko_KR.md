@@ -4,9 +4,9 @@
 
 Windows에서 오프라인으로 파일을 암호화합니다. 파일마다 암호, Windows 프로필 또는 휴대용 키를 선택할 수 있습니다. 원본을 그대로 보존하며 기존 DDC2 파일도 복호화합니다.
 
-3.1은 키 백업과 키 교체 후의 파일을 저장 전에 검증합니다. 보안 센터에서 Argon2id와 종속성 버전도 확인합니다. 화면은 3.1 버전입니다. 서명이 완료될 때까지 Windows 다운로드는 이전 안정 버전으로 연결됩니다. [3.1.0](../../RELEASE_NOTES.md) · [PR #2](../../docs/PR2_SECURITY_REVIEW.md)
+3.1은 키 백업과 키 교체 후의 파일을 저장 전에 검증합니다. 보안 센터에서 Argon2id와 종속성 버전도 확인합니다. [3.1.0](../../RELEASE_NOTES.md) · [PR #2](../../docs/PR2_SECURITY_REVIEW.md)
 
-**[Windows x64 다운로드 · 3.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.0.0/DualDynamicCipher-3.0.0.exe)** · [SHA-256](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.0.0/DualDynamicCipher-3.0.0.exe.sha256) · [릴리스 정보](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v3.0.0) · [이전 버전 · v2.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v2.0.0)
+**[Windows x64 다운로드 · 3.1.0](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.1.0/DualDynamicCipher-3.1.0.exe)** · [SBOM](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.1.0/sbom.json) · [SHA-256](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.1.0/DualDynamicCipher-3.1.0.exe.sha256) · [릴리스 정보](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v3.1.0) · [v3.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v3.0.0) · [v2.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v2.0.0)
 
 ![홈](../screenshots/v3.1/ko_KR/home.png)
 
@@ -15,7 +15,7 @@ Windows에서 오프라인으로 파일을 암호화합니다. 파일마다 암�
 독립 실행형 EXE는 서명되지 않았으며 Python 설치가 필요 없습니다. 실행 파일과 SHA-256 파일을 같은 폴더에 저장한 다음 그 폴더에서 PowerShell을 여세요.
 
 ```powershell
-$exe = '.\DualDynamicCipher-3.0.0.exe'
+$exe = '.\DualDynamicCipher-3.1.0.exe'
 $expected = (Get-Content "$exe.sha256" -Raw).Split(' ')[0]
 (Get-FileHash $exe -Algorithm SHA256).Hash -eq $expected
 ```
@@ -73,7 +73,7 @@ cd DualDynamicCipher
 
 - 테스트 · `.\ddc3\test.bat`
 - 빌드 · `.\ddc3\build.bat`
-- 격리된 데모 · `.\DualDynamicCipher-3.0.0.exe --walkthrough`
+- 격리된 데모 · `.\DualDynamicCipher-3.1.0.exe --walkthrough`
 
 독립적인 보안 감사를 받지 않았습니다. 신뢰할 수 있는 로컬 폴더를 사용하고 별도로 백업하세요. 다음 문서는 영어로 제공됩니다.
 

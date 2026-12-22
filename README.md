@@ -4,9 +4,9 @@
 
 Encrypt files offline on Windows. Protect each file with a passphrase, your Windows profile, or a separate portable key. DDC3 keeps the original in place and can also restore existing DDC2 file pairs.
 
-3.1 verifies key backups and checks rotated files before saving them. Security Center now checks Argon2id and dependency versions. The screenshots show 3.1. The Windows download below is the previous stable build until signing is complete. [3.1.0](RELEASE_NOTES.md) · [PR #2](docs/PR2_SECURITY_REVIEW.md)
+3.1 verifies key backups and checks rotated files before saving them. Security Center now checks Argon2id and dependency versions. [3.1.0](RELEASE_NOTES.md) · [PR #2](docs/PR2_SECURITY_REVIEW.md)
 
-**[Download DualDynamicCipher 3.0.0 for Windows x64](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.0.0/DualDynamicCipher-3.0.0.exe)** · [SHA-256](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.0.0/DualDynamicCipher-3.0.0.exe.sha256) · [Release notes](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v3.0.0) · [Previous release · v2.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v2.0.0)
+**[Download DualDynamicCipher 3.1.0 for Windows x64](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.1.0/DualDynamicCipher-3.1.0.exe)** · [SBOM](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.1.0/sbom.json) · [SHA-256](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.1.0/DualDynamicCipher-3.1.0.exe.sha256) · [Release notes](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v3.1.0) · [v3.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v3.0.0) · [v2.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v2.0.0)
 
 ![The Windows dashboard showing the current logical round, lock length, process measurements and authentication status](docs/screenshots/v3.1/home.png)
 
@@ -15,7 +15,7 @@ Encrypt files offline on Windows. Protect each file with a passphrase, your Wind
 The standalone EXE is unsigned and needs no Python installation. Download both files above to the same folder. Open PowerShell there to check the download against the published digest.
 
 ```powershell
-$exe = '.\DualDynamicCipher-3.0.0.exe'
+$exe = '.\DualDynamicCipher-3.1.0.exe'
 $expected = (Get-Content "$exe.sha256" -Raw).Split(' ')[0]
 (Get-FileHash $exe -Algorithm SHA256).Hash -eq $expected
 ```
@@ -75,7 +75,7 @@ cd DualDynamicCipher
 .\ddc3\start.bat
 ```
 
-Building from source requires Windows and Python 3.12. Run `.\ddc3\test.bat` for the full suite or `.\ddc3\build.bat` to test, package and verify the EXE. For an isolated demonstration, run `.\DualDynamicCipher-3.0.0.exe --walkthrough` from a writable folder containing the EXE.
+Building from source requires Windows and Python 3.12. Run `.\ddc3\test.bat` for the full suite or `.\ddc3\build.bat` to test, package and verify the EXE. For an isolated demonstration, run `.\DualDynamicCipher-3.1.0.exe --walkthrough` from a writable folder containing the EXE.
 
 This project has not undergone an independent security audit. Use trusted local directories. Keep backups and read the [security review](SECURITY_DDC3.md) before using sensitive data.
 
