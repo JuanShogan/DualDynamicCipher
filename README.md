@@ -12,7 +12,7 @@ Encrypt files offline on Windows. Protect each file with a passphrase, your Wind
 
 ## Start with a test file
 
-The standalone EXE is unsigned and needs no Python installation. Download both files above to the same folder. Open PowerShell there to check the download against the published digest.
+The standalone EXE is unsigned and needs no Python installation. Save the Windows EXE and its SHA-256 file in the same folder. The SBOM lists software dependencies and is optional for this check. Open PowerShell in the download folder and run the following commands.
 
 ```powershell
 $exe = '.\DualDynamicCipher-3.1.0.exe'
