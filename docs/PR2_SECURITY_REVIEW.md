@@ -30,6 +30,20 @@ DDC2 retains its existing header, master interpretation, HKDF labels, block indi
 - Before companion publication, normal rollback removes the owned staging object. After companion publication, retain both the key and pending ciphertext. Use Recover pending pair on a trusted local volume. The operation verifies each tag before rename. If no matching key exists, retain the original and investigate manually.
 - Run python -m unittest discover -v and python tools/compatibility.py with the path to the pinned v3.0.0 checkout. The Windows workflow repeats cross-version restores and exercises the packaged application. See the PR for run results.
 
+## Verified results for 72ca2f3
+
+Both jobs in [Windows CI run 50961709994](https://github.com/JuanShogan/DualDynamicCipher/actions/runs/50961709994) completed successfully. The reviewed code remained unchanged after this run for the report update.
+
+| Check | Evidence |
+| --- | --- |
+| [Windows runner](https://github.com/JuanShogan/DualDynamicCipher/actions/runs/50961709994/job/157325467215) | 89 tests passed in 38.537 seconds with no skips. This includes 11 new PR regression tests. Ruff and Bandit passed their configured checks. |
+| Compatibility | Both directions passed against the pinned v3.0.0 checkout for DDC2 and DDC3 password, user DPAPI and portable modes. |
+| Packaged application | The build, executable self-test, eight-page and eight-language walkthrough, candidate digest verification and artifact upload succeeded. |
+| [Dependency scan](https://github.com/JuanShogan/DualDynamicCipher/actions/runs/50961709994/job/157325466680) | pip-audit reported no known vulnerabilities in the pinned packages checked at run time. |
+| Local Windows verification | 89 tests passed in 32.527 seconds. The packaged walkthrough completed 30 checkpoints. The release verifier rejected the unsigned executable. |
+
+These checks cover synthetic data and the configured test environments. The release signing path remains unverified. The candidate has no distribution approval.
+
 ## Outstanding limits
 
 No cross-volume atomicity, physical power-loss test, secure memory erasure, separate-account DPAPI test, hardware provider validation or trusted signing trial. Directory checks cannot isolate same-user malware or pin every ancestor. A crash around rename can leave a private staging object or incomplete pair. Raw key possession remains sufficient with its ciphertext. Public vectors and dependency advisories cover only the tested cases and versions. Release builds require publisher approval, signing and clean-system validation.
