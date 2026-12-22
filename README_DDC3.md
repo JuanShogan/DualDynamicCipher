@@ -1,6 +1,6 @@
-# DualDynamicCipher 3.0.0 · Minimal Black Edition
+# DualDynamicCipher 3.1.0 · Professional Security Edition
 
-Windows x64 release. [Download the executable](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.0.0/DualDynamicCipher-3.0.0.exe) or follow the source instructions below. The original DDC2 application, fixtures and entry points stay intact. For DDC3 use the scripts **inside ddc3**. Start with disposable samples and keep independent originals.
+Previous stable Windows x64 release. [Download the executable](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.0.0/DualDynamicCipher-3.0.0.exe) or follow the source instructions below. The original DDC2 application, fixtures and entry points stay intact. For DDC3 use the scripts **inside ddc3**. Start with disposable samples and keep independent originals.
 
 ## Install and run
 
@@ -43,7 +43,7 @@ Settings switches between eight Qt catalogs without replacing the worker, select
 .\ddc3\build.bat
 ~~~
 
-Build recompiles catalogs, runs the complete suite, creates a single Windows executable, runs its isolated self-test and produces dist/DualDynamicCipher-3.0.0.exe.sha256. Review the separate Windows Actions job, security notes and binary licensing before any public release. Do not publish from an unreviewed branch. Use the approved tag to archive the complete source and attach the matching checksum, release notes, security statement and dependency notices.
+Build recompiles catalogs, runs the complete suite, creates a single Windows executable, runs its isolated self-test and produces dist/DualDynamicCipher-3.1.0.exe.sha256. Review the separate Windows Actions job, security notes and binary licensing before any public release. Do not publish from an unreviewed branch. Use the approved tag to archive the complete source and attach the matching checksum, release notes, security statement and dependency notices.
 
 [Format](DDC3_FORMAT.md) · [Security review](SECURITY_DDC3.md) · [Compatibility](DDC2_COMPATIBILITY.md) · [Changes](CHANGELOG_DDC3.md)
 
@@ -52,7 +52,7 @@ Build recompiles catalogs, runs the complete suite, creates a single Windows exe
 Run the Windows executable from a writable folder in PowerShell.
 
 ~~~powershell
-.\dist\DualDynamicCipher-3.0.0.exe --walkthrough
+.\dist\DualDynamicCipher-3.1.0.exe --walkthrough
 ~~~
 
 The demonstration uses the production pages and background jobs. It supplies generated paths in place of file dialogs and approves encryption only for the demonstration sample. It uses a temporary settings file and switches among all eight languages without changing the normal application preference. It also checks an intentionally incorrect password, backup and recovery with a protected key copy, security report export and a fixed DDC2 vector from the v2.0.0 tests.

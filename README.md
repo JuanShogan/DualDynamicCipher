@@ -1,12 +1,14 @@
-# DualDynamicCipher 3.0
+# DualDynamicCipher 3.1
 
 **English** · [简体中文](docs/i18n/README.zh_CN.md) · [日本語](docs/i18n/README.ja_JP.md) · [한국어](docs/i18n/README.ko_KR.md) · [Français](docs/i18n/README.fr_FR.md) · [Deutsch](docs/i18n/README.de_DE.md) · [Español](docs/i18n/README.es_ES.md) · [Русский](docs/i18n/README.ru_RU.md)
 
 Encrypt files offline on Windows. Protect each file with a passphrase, your Windows profile, or a separate portable key. DDC3 keeps the original in place and can also restore existing DDC2 file pairs.
 
+3.1 verifies key backups and checks rotated files before saving them. Security Center now checks Argon2id and dependency versions. The screenshots show 3.1. The Windows download below is the previous stable build until signing is complete. [3.1.0](RELEASE_NOTES.md) · [PR #2](docs/PR2_SECURITY_REVIEW.md)
+
 **[Download DualDynamicCipher 3.0.0 for Windows x64](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.0.0/DualDynamicCipher-3.0.0.exe)** · [SHA-256](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.0.0/DualDynamicCipher-3.0.0.exe.sha256) · [Release notes](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v3.0.0) · [Previous release · v2.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v2.0.0)
 
-![The Windows dashboard showing the current logical round, lock length, process measurements and authentication status](docs/screenshots/v3/home.png)
+![The Windows dashboard showing the current logical round, lock length, process measurements and authentication status](docs/screenshots/v3.1/home.png)
 
 ## Start with a test file
 
@@ -35,7 +37,7 @@ The screenshots below follow a generated sample through the English Windows app.
 
 | Encrypt | Decrypt |
 | --- | --- |
-| ![Encrypting sample.bin with a separate portable key folder](docs/screenshots/v3/encrypt.png) | ![Restoring the matching portable file pair](docs/screenshots/v3/decrypt.png) |
+| ![Encrypting sample.bin with a separate portable key folder](docs/screenshots/v3.1/encrypt.png) | ![Restoring the matching portable file pair](docs/screenshots/v3.1/decrypt.png) |
 
 ## Keys and recovery
 
@@ -45,7 +47,7 @@ If a drive disconnects after the key is saved, select the matching `.ddc.pending
 
 | Key Vault | Security Center |
 | --- | --- |
-| ![Verifying a generated portable key by its public ID](docs/screenshots/v3/vault.png) | ![Diagnostic results including the portable key warning](docs/screenshots/v3/security.png) |
+| ![Verifying a generated portable key by its public ID](docs/screenshots/v3.1/vault.png) | ![Diagnostic results including the portable key warning](docs/screenshots/v3.1/security.png) |
 
 ## What changes every 10 milliseconds?
 
@@ -56,9 +58,9 @@ File encryption uses a fresh secret and identifier per file. HKDF-SHA-256 separa
 <details>
 <summary>More screenshots from the Windows walkthrough</summary>
 
-![Dual Dynamic monitoring history](docs/screenshots/v3/dynamic.png)
-![Language settings](docs/screenshots/v3/settings.png)
-![About DualDynamicCipher 3.0.0](docs/screenshots/v3/about.png)
+![Dual Dynamic monitoring history](docs/screenshots/v3.1/dynamic.png)
+![Language settings](docs/screenshots/v3.1/settings.png)
+![About DualDynamicCipher 3.1.0](docs/screenshots/v3.1/about.png)
 
 </details>
 

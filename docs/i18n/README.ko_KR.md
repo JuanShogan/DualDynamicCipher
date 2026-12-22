@@ -1,12 +1,14 @@
-# DualDynamicCipher 3.0
+# DualDynamicCipher 3.1
 
 [English](../../README.md) · [简体中文](README.zh_CN.md) · [日本語](README.ja_JP.md) · **한국어** · [Français](README.fr_FR.md) · [Deutsch](README.de_DE.md) · [Español](README.es_ES.md) · [Русский](README.ru_RU.md)
 
 Windows에서 오프라인으로 파일을 암호화합니다. 파일마다 암호, Windows 프로필 또는 휴대용 키를 선택할 수 있습니다. 원본을 그대로 보존하며 기존 DDC2 파일도 복호화합니다.
 
+3.1은 키 백업과 키 교체 후의 파일을 저장 전에 검증합니다. 보안 센터에서 Argon2id와 종속성 버전도 확인합니다. 화면은 3.1 버전입니다. 서명이 완료될 때까지 Windows 다운로드는 이전 안정 버전으로 연결됩니다. [3.1.0](../../RELEASE_NOTES.md) · [PR #2](../../docs/PR2_SECURITY_REVIEW.md)
+
 **[Windows x64 다운로드 · 3.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.0.0/DualDynamicCipher-3.0.0.exe)** · [SHA-256](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.0.0/DualDynamicCipher-3.0.0.exe.sha256) · [릴리스 정보](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v3.0.0) · [이전 버전 · v2.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v2.0.0)
 
-![홈](../screenshots/v3/ko_KR/home.png)
+![홈](../screenshots/v3.1/ko_KR/home.png)
 
 ## 테스트 파일로 시작하기
 
@@ -31,7 +33,7 @@ $expected = (Get-Content "$exe.sha256" -Raw).Split(' ')[0]
 
 | 암호화 | 복호화 |
 | --- | --- |
-| ![암호화](../screenshots/v3/ko_KR/encrypt.png) | ![복호화](../screenshots/v3/ko_KR/decrypt.png) |
+| ![암호화](../screenshots/v3.1/ko_KR/encrypt.png) | ![복호화](../screenshots/v3.1/ko_KR/decrypt.png) |
 
 ## 키 백업 및 복구
 
@@ -41,7 +43,7 @@ $expected = (Get-Content "$exe.sha256" -Raw).Split(' ')[0]
 
 | 키 보관함 | 보안 센터 |
 | --- | --- |
-| ![키 보관함](../screenshots/v3/ko_KR/vault.png) | ![보안 센터](../screenshots/v3/ko_KR/security.png) |
+| ![키 보관함](../screenshots/v3.1/ko_KR/vault.png) | ![보안 센터](../screenshots/v3.1/ko_KR/security.png) |
 
 ## 10밀리초마다 무엇이 달라지나요?
 
@@ -52,9 +54,9 @@ $expected = (Get-Content "$exe.sha256" -Raw).Split(' ')[0]
 <details>
 <summary>화면 더 보기</summary>
 
-![이중 동적 모니터](../screenshots/v3/ko_KR/dynamic.png)
-![설정](../screenshots/v3/ko_KR/settings.png)
-![정보](../screenshots/v3/ko_KR/about.png)
+![이중 동적 모니터](../screenshots/v3.1/ko_KR/dynamic.png)
+![설정](../screenshots/v3.1/ko_KR/settings.png)
+![정보](../screenshots/v3.1/ko_KR/about.png)
 
 </details>
 

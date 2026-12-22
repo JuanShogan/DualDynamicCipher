@@ -1,12 +1,14 @@
-# DualDynamicCipher 3.0
+# DualDynamicCipher 3.1
 
 [English](../../README.md) · [简体中文](README.zh_CN.md) · [日本語](README.ja_JP.md) · [한국어](README.ko_KR.md) · **Français** · [Deutsch](README.de_DE.md) · [Español](README.es_ES.md) · [Русский](README.ru_RU.md)
 
 Chiffrez vos fichiers hors ligne sous Windows. Pour chaque fichier, choisissez une phrase secrète, votre profil Windows ou une clé portable. DDC3 conserve les originaux et déchiffre aussi les paires DDC2.
 
+La version 3.1 vérifie les sauvegardes de clés et les fichiers après rotation avant leur enregistrement. Le centre de sécurité contrôle aussi Argon2id et les versions des dépendances. Les captures montrent la version 3.1. En attendant la signature, le téléchargement Windows reste celui de la version stable précédente. [3.1.0](../../RELEASE_NOTES.md) · [PR #2](../../docs/PR2_SECURITY_REVIEW.md)
+
 **[Télécharger pour Windows x64 · 3.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.0.0/DualDynamicCipher-3.0.0.exe)** · [SHA-256](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.0.0/DualDynamicCipher-3.0.0.exe.sha256) · [Notes de version](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v3.0.0) · [Version précédente · v2.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v2.0.0)
 
-![Accueil](../screenshots/v3/fr_FR/home.png)
+![Accueil](../screenshots/v3.1/fr_FR/home.png)
 
 ## Essai avec un fichier de test
 
@@ -31,7 +33,7 @@ Si le résultat est `False`, ne lancez pas le programme et vérifiez le téléch
 
 | Chiffrer | Déchiffrer |
 | --- | --- |
-| ![Chiffrer](../screenshots/v3/fr_FR/encrypt.png) | ![Déchiffrer](../screenshots/v3/fr_FR/decrypt.png) |
+| ![Chiffrer](../screenshots/v3.1/fr_FR/encrypt.png) | ![Déchiffrer](../screenshots/v3.1/fr_FR/decrypt.png) |
 
 ## Sauvegarde des clés et récupération
 
@@ -41,7 +43,7 @@ Si le disque se déconnecte après l’enregistrement de la clé, sélectionnez 
 
 | Coffre de clés | Centre de sécurité |
 | --- | --- |
-| ![Coffre de clés](../screenshots/v3/fr_FR/vault.png) | ![Centre de sécurité](../screenshots/v3/fr_FR/security.png) |
+| ![Coffre de clés](../screenshots/v3.1/fr_FR/vault.png) | ![Centre de sécurité](../screenshots/v3.1/fr_FR/security.png) |
 
 ## Que se passe-t-il toutes les 10 ms ?
 
@@ -52,9 +54,9 @@ Chaque fichier reçoit un secret et un identifiant aléatoires. HKDF-SHA-256 sé
 <details>
 <summary>Autres captures d’écran</summary>
 
-![Double dynamique](../screenshots/v3/fr_FR/dynamic.png)
-![Paramètres](../screenshots/v3/fr_FR/settings.png)
-![À propos](../screenshots/v3/fr_FR/about.png)
+![Double dynamique](../screenshots/v3.1/fr_FR/dynamic.png)
+![Paramètres](../screenshots/v3.1/fr_FR/settings.png)
+![À propos](../screenshots/v3.1/fr_FR/about.png)
 
 </details>
 

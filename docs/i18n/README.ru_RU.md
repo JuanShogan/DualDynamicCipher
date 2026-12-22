@@ -1,12 +1,14 @@
-# DualDynamicCipher 3.0
+# DualDynamicCipher 3.1
 
 [English](../../README.md) · [简体中文](README.zh_CN.md) · [日本語](README.ja_JP.md) · [한국어](README.ko_KR.md) · [Français](README.fr_FR.md) · [Deutsch](README.de_DE.md) · [Español](README.es_ES.md) · **Русский**
 
 Шифруйте файлы в Windows без подключения к сети. Для каждого файла можно выбрать парольную фразу, профиль Windows или переносной ключ. DDC3 сохраняет оригиналы и умеет расшифровывать пары файлов DDC2.
 
+Версия 3.1 проверяет резервные копии ключей и файлы после смены ключа перед сохранением. Центр безопасности также проверяет Argon2id и версии зависимостей. На снимках показана версия 3.1. До подписания для Windows доступна предыдущая стабильная версия. [3.1.0](../../RELEASE_NOTES.md) · [PR #2](../../docs/PR2_SECURITY_REVIEW.md)
+
 **[Скачать для Windows x64 · 3.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.0.0/DualDynamicCipher-3.0.0.exe)** · [SHA-256](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.0.0/DualDynamicCipher-3.0.0.exe.sha256) · [Описание выпуска](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v3.0.0) · [Предыдущая версия · v2.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v2.0.0)
 
-![Главная](../screenshots/v3/ru_RU/home.png)
+![Главная](../screenshots/v3.1/ru_RU/home.png)
 
 ## Проверка на тестовом файле
 
@@ -31,7 +33,7 @@ $expected = (Get-Content "$exe.sha256" -Raw).Split(' ')[0]
 
 | Зашифровать | Расшифровать |
 | --- | --- |
-| ![Зашифровать](../screenshots/v3/ru_RU/encrypt.png) | ![Расшифровать](../screenshots/v3/ru_RU/decrypt.png) |
+| ![Зашифровать](../screenshots/v3.1/ru_RU/encrypt.png) | ![Расшифровать](../screenshots/v3.1/ru_RU/decrypt.png) |
 
 ## Резервные копии ключей и восстановление
 
@@ -41,7 +43,7 @@ $expected = (Get-Content "$exe.sha256" -Raw).Split(' ')[0]
 
 | Хранилище ключей | Центр безопасности |
 | --- | --- |
-| ![Хранилище ключей](../screenshots/v3/ru_RU/vault.png) | ![Центр безопасности](../screenshots/v3/ru_RU/security.png) |
+| ![Хранилище ключей](../screenshots/v3.1/ru_RU/vault.png) | ![Центр безопасности](../screenshots/v3.1/ru_RU/security.png) |
 
 ## Что меняется каждые 10 мс?
 
@@ -52,9 +54,9 @@ $expected = (Get-Content "$exe.sha256" -Raw).Split(' ')[0]
 <details>
 <summary>Другие снимки экрана</summary>
 
-![Двойная динамика](../screenshots/v3/ru_RU/dynamic.png)
-![Настройки](../screenshots/v3/ru_RU/settings.png)
-![О программе](../screenshots/v3/ru_RU/about.png)
+![Двойная динамика](../screenshots/v3.1/ru_RU/dynamic.png)
+![Настройки](../screenshots/v3.1/ru_RU/settings.png)
+![О программе](../screenshots/v3.1/ru_RU/about.png)
 
 </details>
 

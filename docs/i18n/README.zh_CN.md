@@ -1,12 +1,14 @@
-# DualDynamicCipher 3.0
+# DualDynamicCipher 3.1
 
 [English](../../README.md) · **简体中文** · [日本語](README.ja_JP.md) · [한국어](README.ko_KR.md) · [Français](README.fr_FR.md) · [Deutsch](README.de_DE.md) · [Español](README.es_ES.md) · [Русский](README.ru_RU.md)
 
 Windows 离线文件加密工具。每个文件可选择密码、Windows 用户或便携密钥保护。DDC3 保留原件，也能解密 DDC2 的文件对。
 
+3.1 会验证密钥备份，并在保存轮换后的文件前逐块核对内容。安全中心新增 Argon2id 和依赖版本检查。下方截图来自 3.1，签名完成前 Windows 下载仍指向上一稳定版。 [3.1.0](../../RELEASE_NOTES.md) · [PR #2](../../docs/PR2_SECURITY_REVIEW.md)
+
 **[下载 Windows x64 版 · 3.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.0.0/DualDynamicCipher-3.0.0.exe)** · [SHA-256](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.0.0/DualDynamicCipher-3.0.0.exe.sha256) · [发行说明](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v3.0.0) · [历史版本 · v2.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v2.0.0)
 
-![首页](../screenshots/v3/zh_CN/home.png)
+![首页](../screenshots/v3.1/zh_CN/home.png)
 
 ## 先用测试文件试一遍
 
@@ -31,7 +33,7 @@ $expected = (Get-Content "$exe.sha256" -Raw).Split(' ')[0]
 
 | 加密 | 解密 |
 | --- | --- |
-| ![加密](../screenshots/v3/zh_CN/encrypt.png) | ![解密](../screenshots/v3/zh_CN/decrypt.png) |
+| ![加密](../screenshots/v3.1/zh_CN/encrypt.png) | ![解密](../screenshots/v3.1/zh_CN/decrypt.png) |
 
 ## 密钥备份与中断恢复
 
@@ -41,7 +43,7 @@ $expected = (Get-Content "$exe.sha256" -Raw).Split(' ')[0]
 
 | 密钥管理 | 安全中心 |
 | --- | --- |
-| ![密钥管理](../screenshots/v3/zh_CN/vault.png) | ![安全中心](../screenshots/v3/zh_CN/security.png) |
+| ![密钥管理](../screenshots/v3.1/zh_CN/vault.png) | ![安全中心](../screenshots/v3.1/zh_CN/security.png) |
 
 ## 每 10 毫秒，什么在变化？
 
@@ -52,9 +54,9 @@ $expected = (Get-Content "$exe.sha256" -Raw).Split(' ')[0]
 <details>
 <summary>更多实机截图</summary>
 
-![双动态](../screenshots/v3/zh_CN/dynamic.png)
-![设置](../screenshots/v3/zh_CN/settings.png)
-![关于](../screenshots/v3/zh_CN/about.png)
+![双动态](../screenshots/v3.1/zh_CN/dynamic.png)
+![设置](../screenshots/v3.1/zh_CN/settings.png)
+![关于](../screenshots/v3.1/zh_CN/about.png)
 
 </details>
 

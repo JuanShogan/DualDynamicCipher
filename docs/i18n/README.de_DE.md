@@ -1,12 +1,14 @@
-# DualDynamicCipher 3.0
+# DualDynamicCipher 3.1
 
 [English](../../README.md) · [简体中文](README.zh_CN.md) · [日本語](README.ja_JP.md) · [한국어](README.ko_KR.md) · [Français](README.fr_FR.md) · **Deutsch** · [Español](README.es_ES.md) · [Русский](README.ru_RU.md)
 
 Dateien unter Windows offline verschlüsseln. Wählen Sie für jede Datei eine Passphrase, Ihr Windows-Profil oder einen portablen Schlüssel. DDC3 behält das Original und kann auch bestehende DDC2-Dateipaare entschlüsseln.
 
+Version 3.1 prüft Schlüsselsicherungen und Dateien nach dem Schlüsselwechsel vor dem Speichern. Das Sicherheitscenter prüft auch Argon2id und die Versionen der Abhängigkeiten. Die Bilder zeigen Version 3.1. Bis zur Signierung verweist der Windows-Download auf die vorherige stabile Version. [3.1.0](../../RELEASE_NOTES.md) · [PR #2](../../docs/PR2_SECURITY_REVIEW.md)
+
 **[Für Windows x64 herunterladen · 3.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.0.0/DualDynamicCipher-3.0.0.exe)** · [SHA-256](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.0.0/DualDynamicCipher-3.0.0.exe.sha256) · [Versionshinweise](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v3.0.0) · [Vorgängerversion · v2.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v2.0.0)
 
-![Start](../screenshots/v3/de_DE/home.png)
+![Start](../screenshots/v3.1/de_DE/home.png)
 
 ## Mit einer Testdatei beginnen
 
@@ -31,7 +33,7 @@ Bei `False` starten Sie das Programm nicht und prüfen Sie den Download. Eine ü
 
 | Verschlüsseln | Entschlüsseln |
 | --- | --- |
-| ![Verschlüsseln](../screenshots/v3/de_DE/encrypt.png) | ![Entschlüsseln](../screenshots/v3/de_DE/decrypt.png) |
+| ![Verschlüsseln](../screenshots/v3.1/de_DE/encrypt.png) | ![Entschlüsseln](../screenshots/v3.1/de_DE/decrypt.png) |
 
 ## Schlüsselsicherung und Wiederherstellung
 
@@ -41,7 +43,7 @@ Wurde das Laufwerk nach dem Speichern des Schlüssels getrennt, wählen Sie unte
 
 | Schlüsseltresor | Sicherheitscenter |
 | --- | --- |
-| ![Schlüsseltresor](../screenshots/v3/de_DE/vault.png) | ![Sicherheitscenter](../screenshots/v3/de_DE/security.png) |
+| ![Schlüsseltresor](../screenshots/v3.1/de_DE/vault.png) | ![Sicherheitscenter](../screenshots/v3.1/de_DE/security.png) |
 
 ## Was ändert sich alle 10 ms?
 
@@ -52,9 +54,9 @@ Jede Datei erhält einen neuen zufälligen Geheimwert und eine Kennung. HKDF-SHA
 <details>
 <summary>Weitere Bildschirmfotos</summary>
 
-![Doppeldynamik](../screenshots/v3/de_DE/dynamic.png)
-![Einstellungen](../screenshots/v3/de_DE/settings.png)
-![Info](../screenshots/v3/de_DE/about.png)
+![Doppeldynamik](../screenshots/v3.1/de_DE/dynamic.png)
+![Einstellungen](../screenshots/v3.1/de_DE/settings.png)
+![Info](../screenshots/v3.1/de_DE/about.png)
 
 </details>
 

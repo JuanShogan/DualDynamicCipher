@@ -1,3 +1,10 @@
+# 3.1.0 · Professional Security Edition
+
+- Verify key backups, authenticate rotated files before publication and require explicit consent for protected-to-raw exports.
+- Preserve pending ciphertext after key publication errors and reject short writes.
+- Add Argon2id and dependency diagnostics, localized portable key warnings and a CycloneDX inventory.
+- Preserve the DDC2 and DDC3 formats. See the [review](docs/PR2_SECURITY_REVIEW.md).
+
 # 3.0.0 · Minimal Black Edition
 
 - Adds a versioned DDC3 container with encrypted filenames and lengths, fixed-size padded blocks and fresh per-file secrets.

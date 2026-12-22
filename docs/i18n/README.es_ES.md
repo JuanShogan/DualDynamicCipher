@@ -1,12 +1,14 @@
-# DualDynamicCipher 3.0
+# DualDynamicCipher 3.1
 
 [English](../../README.md) · [简体中文](README.zh_CN.md) · [日本語](README.ja_JP.md) · [한국어](README.ko_KR.md) · [Français](README.fr_FR.md) · [Deutsch](README.de_DE.md) · **Español** · [Русский](README.ru_RU.md)
 
 Cifra archivos sin conexión en Windows. Para cada archivo puedes elegir una frase de contraseña, tu perfil de Windows o una clave portátil. DDC3 conserva el original y también descifra archivos de DDC2.
 
+La versión 3.1 verifica las copias de las claves y los archivos tras la rotación antes de guardarlos. El centro de seguridad también comprueba Argon2id y las versiones de las dependencias. Las capturas muestran la versión 3.1. Hasta que se firme, la descarga de Windows corresponde a la versión estable anterior. [3.1.0](../../RELEASE_NOTES.md) · [PR #2](../../docs/PR2_SECURITY_REVIEW.md)
+
 **[Descargar para Windows x64 · 3.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.0.0/DualDynamicCipher-3.0.0.exe)** · [SHA-256](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.0.0/DualDynamicCipher-3.0.0.exe.sha256) · [Notas de la versión](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v3.0.0) · [Versión anterior · v2.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v2.0.0)
 
-![Inicio](../screenshots/v3/es_ES/home.png)
+![Inicio](../screenshots/v3.1/es_ES/home.png)
 
 ## Prueba con un archivo de ejemplo
 
@@ -31,7 +33,7 @@ Si el resultado es `False`, no ejecutes el programa y comprueba la descarga. La 
 
 | Cifrar | Descifrar |
 | --- | --- |
-| ![Cifrar](../screenshots/v3/es_ES/encrypt.png) | ![Descifrar](../screenshots/v3/es_ES/decrypt.png) |
+| ![Cifrar](../screenshots/v3.1/es_ES/encrypt.png) | ![Descifrar](../screenshots/v3.1/es_ES/decrypt.png) |
 
 ## Copias de claves y recuperación
 
@@ -41,7 +43,7 @@ Si la unidad se desconecta tras guardar la clave, elige el archivo `.ddc.pending
 
 | Bóveda de claves | Centro de seguridad |
 | --- | --- |
-| ![Bóveda de claves](../screenshots/v3/es_ES/vault.png) | ![Centro de seguridad](../screenshots/v3/es_ES/security.png) |
+| ![Bóveda de claves](../screenshots/v3.1/es_ES/vault.png) | ![Centro de seguridad](../screenshots/v3.1/es_ES/security.png) |
 
 ## ¿Qué cambia cada 10 ms?
 
@@ -52,9 +54,9 @@ Cada archivo recibe un secreto y un identificador aleatorios nuevos. HKDF-SHA-25
 <details>
 <summary>Más capturas de pantalla</summary>
 
-![Dinámica dual](../screenshots/v3/es_ES/dynamic.png)
-![Ajustes](../screenshots/v3/es_ES/settings.png)
-![Acerca de](../screenshots/v3/es_ES/about.png)
+![Dinámica dual](../screenshots/v3.1/es_ES/dynamic.png)
+![Ajustes](../screenshots/v3.1/es_ES/settings.png)
+![Acerca de](../screenshots/v3.1/es_ES/about.png)
 
 </details>
 

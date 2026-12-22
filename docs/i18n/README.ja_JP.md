@@ -1,12 +1,14 @@
-# DualDynamicCipher 3.0
+# DualDynamicCipher 3.1
 
 [English](../../README.md) · [简体中文](README.zh_CN.md) · **日本語** · [한국어](README.ko_KR.md) · [Français](README.fr_FR.md) · [Deutsch](README.de_DE.md) · [Español](README.es_ES.md) · [Русский](README.ru_RU.md)
 
 Windows でファイルをオフライン暗号化できます。ファイルごとにパスフレーズ、Windows ユーザー、ポータブル鍵を選べます。原本はそのまま残り、DDC2 のファイルも復号できます。
 
+3.1 では鍵のバックアップと鍵更新後のファイルを保存前に検証します。セキュリティセンターは Argon2id と依存関係のバージョンも確認します。画面は 3.1 です。署名が完了するまで、Windows 版のダウンロードは前の安定版です。 [3.1.0](../../RELEASE_NOTES.md) · [PR #2](../../docs/PR2_SECURITY_REVIEW.md)
+
 **[Windows x64 版をダウンロード · 3.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.0.0/DualDynamicCipher-3.0.0.exe)** · [SHA-256](https://github.com/JuanShogan/DualDynamicCipher/releases/download/v3.0.0/DualDynamicCipher-3.0.0.exe.sha256) · [リリースノート](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v3.0.0) · [旧バージョン · v2.0.0](https://github.com/JuanShogan/DualDynamicCipher/releases/tag/v2.0.0)
 
-![ホーム](../screenshots/v3/ja_JP/home.png)
+![ホーム](../screenshots/v3.1/ja_JP/home.png)
 
 ## テストファイルで試す
 
@@ -31,7 +33,7 @@ $expected = (Get-Content "$exe.sha256" -Raw).Split(' ')[0]
 
 | 暗号化 | 復号 |
 | --- | --- |
-| ![暗号化](../screenshots/v3/ja_JP/encrypt.png) | ![復号](../screenshots/v3/ja_JP/decrypt.png) |
+| ![暗号化](../screenshots/v3.1/ja_JP/encrypt.png) | ![復号](../screenshots/v3.1/ja_JP/decrypt.png) |
 
 ## 鍵のバックアップと復旧
 
@@ -41,7 +43,7 @@ $expected = (Get-Content "$exe.sha256" -Raw).Split(' ')[0]
 
 | 鍵の管理 | セキュリティ |
 | --- | --- |
-| ![鍵の管理](../screenshots/v3/ja_JP/vault.png) | ![セキュリティ](../screenshots/v3/ja_JP/security.png) |
+| ![鍵の管理](../screenshots/v3.1/ja_JP/vault.png) | ![セキュリティ](../screenshots/v3.1/ja_JP/security.png) |
 
 ## 10 ミリ秒ごとに何が変わるのか
 
@@ -52,9 +54,9 @@ $expected = (Get-Content "$exe.sha256" -Raw).Split(' ')[0]
 <details>
 <summary>その他の画面</summary>
 
-![デュアル動的監視](../screenshots/v3/ja_JP/dynamic.png)
-![設定](../screenshots/v3/ja_JP/settings.png)
-![概要](../screenshots/v3/ja_JP/about.png)
+![デュアル動的監視](../screenshots/v3.1/ja_JP/dynamic.png)
+![設定](../screenshots/v3.1/ja_JP/settings.png)
+![概要](../screenshots/v3.1/ja_JP/about.png)
 
 </details>
 
