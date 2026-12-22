@@ -49,8 +49,11 @@ def blocks(size):
 def read_pair(stream, keyfile):
     header = stream.read(HEAD.size)
     tag = stream.read(32)
-    with Path(keyfile).open("rb") as f:
-        key = f.read(53)
+    if hasattr(keyfile, "read"):
+        key = keyfile.read(53)
+    else:
+        with Path(keyfile).open("rb") as f:
+            key = f.read(53)
     if len(header) != HEAD.size or len(key) != 52 or key[:4] != b"DDK2":
         raise ValueError("Invalid format. Choose a DDC2 and DDK2 pair.")
     magic, uid, size = HEAD.unpack(header)
@@ -101,7 +104,9 @@ def transform(src, out, header, size, key, decrypting, progress):
         nonce = i.to_bytes(12, "big")
         try:
             fn = cipher.decrypt if decrypting else cipher.encrypt
-            out.write(fn(nonce, chunk, header + nonce))
+            result = fn(nonce, chunk, header + nonce)
+            if out.write(result) != len(result):
+                raise OSError("short write")
         except InvalidTag:
             raise ValueError("Authentication failed. The ciphertext may have been modified.") from None
         percent = (i + 1) * 99 // count

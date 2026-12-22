@@ -398,5 +398,17 @@
       <source>full</source>
       <translation>容量不足</translation>
     </message>
+    <message>
+      <source>argon</source>
+      <translation>Argon2id</translation>
+    </message>
+    <message>
+      <source>dependencies</source>
+      <translation>依存関係のバージョン</translation>
+    </message>
+    <message>
+      <source>portable_notice</source>
+      <translation>ポータブルモードでは、パスワードで保護されるのはバックアップのみです。元の平文の鍵と暗号化ファイルがあれば復号できます。</translation>
+    </message>
   </context>
 </TS>

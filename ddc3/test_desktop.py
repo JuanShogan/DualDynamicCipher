@@ -50,7 +50,8 @@ class Desktop(unittest.TestCase):
         for i,code in enumerate(LANGS):
             self.w.languages.setCurrentIndex(i)
             self.assertEqual(self.w.lang.code,code)
-            entries=ET.parse(Path(__file__).parent/"translations"/f"ddc_{code}.ts")
+            # Checked-in Qt catalogs only.
+            entries=ET.parse(Path(__file__).parent/"translations"/f"ddc_{code}.ts")  # nosec B314
             for m in entries.findall(".//message"):
                 self.assertEqual(self.w.t(m.findtext("source")),m.findtext("translation"))
             for size in ((1024,680),(1280,800)):
@@ -165,3 +166,16 @@ class Desktop(unittest.TestCase):
         self.assertEqual(w.result[0],"invalid")
         self.assertIsNone(w.vault_info)
         self.assertEqual(w.vinfo.text(),"")
+
+    def test_portable_diagnostic(self) -> None:
+        w = self.w
+        w.goto(5)
+        for status in ("warning", "passok", "untested"):
+            w.report = {"protection": status}
+            w.refresh()
+            self.assertEqual(w.portable_notice.isVisible(), status == "warning")
+            if status == "warning":
+                for i in range(w.languages.count()):
+                    w.languages.setCurrentIndex(i)
+                    self.assertNotIn(w.portable_notice.text(), ("", "portable_notice"))
+                    self.assertTrue(w.portable_notice.isVisible())

@@ -17,7 +17,11 @@ def pack(name, size):
     return (struct.pack(">QH", size, len(data)) + data).ljust(1024, b"\0")
 
 
-def unpack(data):
+def validate_metadata(data: bytes) -> tuple[str, int]:
+    require(len(data) == 1024)
     size, n = struct.unpack(">QH", data[:10])
     require(n <= 1014 and not any(data[10+n:]))
     return safe(data[10:10+n].decode()), size
+
+
+unpack = validate_metadata

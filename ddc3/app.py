@@ -1,12 +1,11 @@
-import os
 import sys
 from pathlib import Path
 
-from PySide6.QtCore import Qt, QTimer, QSettings, QLocale, QDateTime, QThread, Signal
+from PySide6.QtCore import Qt, QTimer, QSettings, Signal
 from PySide6.QtWidgets import (
-    QApplication, QWidget, QVBoxLayout, QHBoxLayout, QGridLayout, QFrame, QScrollArea,
+    QApplication, QWidget, QVBoxLayout, QHBoxLayout, QFrame, QScrollArea,
     QStackedWidget, QPushButton, QLineEdit, QComboBox, QProgressBar, QLabel, QListWidget,
-    QFileDialog, QMessageBox, QPlainTextEdit, QSizePolicy
+    QFileDialog, QMessageBox
 )
 
 from .i18n import Translator, LANGS
@@ -57,7 +56,7 @@ class Window(QWidget):
     def __init__(self, settings=None):
         super().__init__()
         self.setObjectName("root")
-        self.setWindowTitle("DualDynamicCipher 3.0")
+        self.setWindowTitle("DualDynamicCipher 3.1")
         self.resize(1280, 800)
         self.setMinimumSize(860, 560)
         self.setStyleSheet(Path(__file__).with_name("theme.qss").read_text("utf8"))
@@ -88,7 +87,7 @@ class Window(QWidget):
             self.nav.append(btn)
             bar.addWidget(btn)
         bar.addStretch()
-        bar.addWidget(QLabel("DDC 3.0.0", objectName="muted"))
+        bar.addWidget(QLabel("DDC 3.1.0", objectName="muted"))
         self.light = QLabel(wordWrap=True,objectName="green")
         bar.addWidget(self.light)
         body = QVBoxLayout()
@@ -232,11 +231,13 @@ class Window(QWidget):
                  self.button("export",lambda:self.submit("export")))
         box = self.card(self.pages[5])
         self.checks = {}
-        for k in "aes hkdf nonce hmac protection acl integrity compat environment".split():
+        for k in "aes hkdf nonce hmac protection acl integrity compat environment argon dependencies".split():
             val = QLabel()
             self.row(box,self.label(k),val)
             val.setAlignment(Qt.AlignRight)
             self.checks[k] = val
+        self.portable_notice = self.label("portable_notice", "warn")
+        box.addWidget(self.portable_notice)
         self.row(box,self.button("check",lambda:self.submit("check"),"go"),
                  self.button("report",self.save_report))
         box = self.card(self.pages[6])
@@ -247,7 +248,7 @@ class Window(QWidget):
         self.languages.currentIndexChanged.connect(self.translate)
         box.addWidget(self.languages)
         box = self.card(self.pages[7])
-        box.addWidget(QLabel("DualDynamicCipher 3.0.0   /   Minimal Black Edition",wordWrap=True,objectName="brand"))
+        box.addWidget(QLabel("DualDynamicCipher 3.1.0   /   Professional Security Edition",wordWrap=True,objectName="brand"))
         box.addWidget(QLabel("JuanShogan   ·   MIT   ·   AES-256-GCM   /   Argon2id   /   HKDF-SHA-256",wordWrap=True))
         box.addWidget(self.label("notice","warn"))
         box.addWidget(self.label("explain"))
@@ -317,6 +318,7 @@ class Window(QWidget):
         if self.vault_info:
             uid,mode,state = self.vault_info
             self.vinfo.setText(f"ID  {uid}   /   {self.t(MODES[mode-1])}   /   {self.t(state)}")
+        self.portable_notice.setVisible(self.report.get("protection") == "warning")
         for k,obj in self.checks.items():
             status = self.report.get(k,"untested")
             obj.setText(self.t(status))

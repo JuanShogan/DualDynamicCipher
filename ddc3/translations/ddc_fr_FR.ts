@@ -398,5 +398,17 @@
       <source>full</source>
       <translation>Disque plein</translation>
     </message>
+    <message>
+      <source>argon</source>
+      <translation>Argon2id</translation>
+    </message>
+    <message>
+      <source>dependencies</source>
+      <translation>Versions des dépendances</translation>
+    </message>
+    <message>
+      <source>portable_notice</source>
+      <translation>En mode portable, le mot de passe protège uniquement la sauvegarde. La clé originale en clair permet toujours de déchiffrer le fichier.</translation>
+    </message>
   </context>
 </TS>

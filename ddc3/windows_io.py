@@ -2,50 +2,38 @@
 import ctypes
 import msvcrt
 import os
-import stat
+from typing import BinaryIO, Iterator
 from contextlib import contextmanager
-from pathlib import Path
 
 import win32file as wf
 
 
-def local(path):
-    """Fail closed on device/UNC paths, alternate streams and reparse points."""
-    path = Path(path)
-    if path.drive and (len(path.drive) != 2 or not path.root):
-        raise ValueError("unsafe")
-    path = path.absolute()
-    if (len(path.drive) != 2 or ":" in str(path)[2:] or
-            any(p == ".." or p.endswith((" ", ".")) for p in path.parts)
-            or wf.GetDriveType(path.anchor) not in (2, 3, 6)):
-        raise ValueError("unsafe")
-    for part in reversed([path, *path.parents]):
-        reserved = getattr(os.path, "isreserved", None)
-        if (reserved(part.name) if reserved else part.is_reserved()):
-            raise ValueError("unsafe")
-        try:
-            if part.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT:
-                raise ValueError("unsafe")
-        except FileNotFoundError:
-            if part != path:
-                raise
-    return path
+from .storage.file_validator import local as local, verify_handle
+
+
+@contextmanager
+def owned_stream(fd: int, mode: str) -> Iterator[BinaryIO]:
+    # Keep ownership explicit even if buffered stream construction fails.
+    try:
+        with os.fdopen(fd, mode, closefd=False) as stream:
+            yield stream
+    finally:
+        os.close(fd)
 
 
 @contextmanager
 def source(path, *, recovery=False):
     access = 0x80000000 | (0x10000 if recovery else 0)
-    handle = wf.CreateFile(str(local(path)), access, 1, None, 3, 0x00200000, None)
+    expected = local(path)
+    handle = wf.CreateFile(str(expected), access, 1, None, 3, 0x00200000, None)
     try:
-        if (wf.GetFileType(handle) != 1 or
-                wf.GetFileInformationByHandle(handle)[0] & stat.FILE_ATTRIBUTE_REPARSE_POINT):
-            raise ValueError("unsafe")
+        verify_handle(handle, expected)
         fd = msvcrt.open_osfhandle(int(handle), os.O_RDONLY | os.O_BINARY)
         handle.Detach()
     except BaseException:
         handle.Close()
         raise
-    with os.fdopen(fd,"rb") as f:
+    with owned_stream(fd, "rb") as f:
         yield f
 
 
@@ -54,9 +42,17 @@ _set_info.argtypes = (ctypes.c_void_p, ctypes.c_int, ctypes.c_void_p, ctypes.c_u
 _set_info.restype = ctypes.c_int
 
 
-def set_info(f, kind, data):
-    if not _set_info(msvcrt.get_osfhandle(f.fileno()), kind, ctypes.byref(data), ctypes.sizeof(data)):
+def set_handle_info(handle: int, kind: int, data: object) -> None:
+    if not _set_info(handle, kind, ctypes.byref(data), ctypes.sizeof(data)):
         raise ctypes.WinError(ctypes.get_last_error())
+
+
+def set_info(f, kind, data):
+    set_handle_info(msvcrt.get_osfhandle(f.fileno()), kind, data)
+
+
+def arm_cleanup(handle: int) -> None:
+    set_handle_info(handle, wf.FileDispositionInfo, ctypes.c_ubyte(1))
 
 
 def disposition(f, remove):

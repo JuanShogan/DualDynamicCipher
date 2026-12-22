@@ -29,7 +29,7 @@ class ReviewTests(unittest.TestCase):
         self.assertFalse(list(self.root.glob("*.part")))
 
     def test_failed_key_publish_cleans_owned_pending_only(self):
-        def fail(key, raw):
+        def fail(key, raw, *, published):
             key.write_bytes(b"unrelated")
             raise FileExistsError()
         with patch.object(files, "write", side_effect=fail), self.assertRaises(FileExistsError):
