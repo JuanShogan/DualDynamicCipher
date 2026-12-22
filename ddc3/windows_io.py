@@ -2,44 +2,21 @@
 import ctypes
 import msvcrt
 import os
-import stat
 from contextlib import contextmanager
-from pathlib import Path
 
 import win32file as wf
 
 
-def local(path):
-    """Fail closed on device/UNC paths, alternate streams and reparse points."""
-    path = Path(path)
-    if path.drive and (len(path.drive) != 2 or not path.root):
-        raise ValueError("unsafe")
-    path = path.absolute()
-    if (len(path.drive) != 2 or ":" in str(path)[2:] or
-            any(p == ".." or p.endswith((" ", ".")) for p in path.parts)
-            or wf.GetDriveType(path.anchor) not in (2, 3, 6)):
-        raise ValueError("unsafe")
-    for part in reversed([path, *path.parents]):
-        reserved = getattr(os.path, "isreserved", None)
-        if (reserved(part.name) if reserved else part.is_reserved()):
-            raise ValueError("unsafe")
-        try:
-            if part.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT:
-                raise ValueError("unsafe")
-        except FileNotFoundError:
-            if part != path:
-                raise
-    return path
+from .storage.file_validator import local as local, verify_handle
 
 
 @contextmanager
 def source(path, *, recovery=False):
     access = 0x80000000 | (0x10000 if recovery else 0)
-    handle = wf.CreateFile(str(local(path)), access, 1, None, 3, 0x00200000, None)
+    expected = local(path)
+    handle = wf.CreateFile(str(expected), access, 1, None, 3, 0x00200000, None)
     try:
-        if (wf.GetFileType(handle) != 1 or
-                wf.GetFileInformationByHandle(handle)[0] & stat.FILE_ATTRIBUTE_REPARSE_POINT):
-            raise ValueError("unsafe")
+        verify_handle(handle, expected)
         fd = msvcrt.open_osfhandle(int(handle), os.O_RDONLY | os.O_BINARY)
         handle.Detach()
     except BaseException:

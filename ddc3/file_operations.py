@@ -9,6 +9,9 @@ import win32file as wf
 import win32security as ws
 
 import pair
+from .storage.file_validator import verify_handle
+from .storage.file_transaction import FileTransaction
+from .storage.recovery_manager import State, RecoveryManager
 from . import ddc3_format as fmt, key_manager as km
 from .metadata import safe
 from .windows_io import disposition, local, rename_open, source
@@ -46,6 +49,7 @@ def stage(dest, *, companion=None):
     tmp = dest.with_name(".ddc-" + uuid.uuid4().hex + ".part")
     handle = wf.CreateFile(str(tmp), 0xC0010000, 0, acl(), 1, 128, None)
     try:
+        verify_handle(handle, tmp)
         fd = msvcrt.open_osfhandle(int(handle), os.O_BINARY | os.O_RDWR)
         handle.Detach()
     except BaseException:
@@ -58,29 +62,36 @@ def stage(dest, *, companion=None):
         dacl = sd.GetSecurityDescriptorDacl()
         km.require(dacl and dacl.GetAceCount() == 1 and dacl.GetAce(0)[2] == sid()
                    and sd.GetSecurityDescriptorControl()[0] & 0x1000, "acl")
-        yield f
-        f.flush()
-        os.fsync(f.fileno())
+        tx = FileTransaction(f)
         try:
+            yield f
+            tx.verify()
+            tx.move(State.COMMITTING)
             disposition(f, False)
             if companion is None:
                 rename_open(f, dest)
+                tx.move(State.COMMITTED)
                 return
             rename_open(f, dest.with_suffix(".ddc.pending"))
             write(*companion)
         except BaseException:
-            disposition(f, True)
+            tx.rollback()
             raise
         # A companion is now committed. Preserve the pending data on failure.
         try:
             rename_open(f, dest)
+            tx.move(State.COMMITTED)
         except (OSError, ValueError):
+            tx.move(State.RECOVERY_REQUIRED)
             raise km.Fault("pending") from None
 
 
 def write(dest, raw):
     with stage(dest) as out:
-        out.write(raw)
+        if out.write(raw) != len(raw):
+            raise OSError("short write")
+        out.seek(0)
+        km.require(out.read(len(raw)+1) == raw)
 
 
 def encrypt(path, folder, mode, password="", keys=None, progress=lambda n: None):
@@ -128,8 +139,16 @@ def recover(path, key, password="", progress=lambda n: None):
     path = Path(path)
     km.require(path.name.endswith(".ddc.pending"), "format")
     with source(path, recovery=True) as src:
+        recovery = RecoveryManager()
+        recovery.move(State.VERIFYING)
         info = fmt.parse(src, key, password)
         km.require(info[2][5] == km.PORTABLE)
         fmt.decode(src, None, info, progress)
-        rename_open(src, path.with_suffix(""))
+        recovery.move(State.COMMITTING)
+        try:
+            rename_open(src, path.with_suffix(""))
+        except OSError:
+            recovery.move(State.RECOVERY_REQUIRED)
+            raise
+        recovery.move(State.COMMITTED)
     return path.with_suffix("")

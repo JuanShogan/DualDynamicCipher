@@ -1,0 +1,18 @@
+from unittest import TestCase
+from tempfile import TemporaryDirectory
+from pathlib import Path
+from .storage.file_validator import verify_handle
+import win32file as wf
+
+
+class Validation(TestCase):
+    def test_handle_mismatch(self) -> None:
+        with TemporaryDirectory() as t:
+            p=Path(t)/"sample"
+            p.touch()
+            h=wf.CreateFile(str(p),0x80000000,1,None,3,0,None)
+            try:
+                with self.assertRaises(ValueError):
+                    verify_handle(h,p.with_name("other"))
+            finally:
+                h.Close()
