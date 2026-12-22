@@ -3,7 +3,9 @@ $ErrorActionPreference = "Stop"
 $dist = Join-Path $PSScriptRoot "../dist"
 $exe = "DualDynamicCipher-3.1.0.exe"
 $manifest = Join-Path $dist "manifest.json"
-$record = Get-Content -LiteralPath $manifest -Raw | ConvertFrom-Json
+# Verify the exact bytes used for digest comparisons, even if the path changes.
+$manifestBytes = [IO.File]::ReadAllBytes($manifest)
+$record = [Text.Encoding]::UTF8.GetString($manifestBytes) | ConvertFrom-Json
 if ($record.version -ne '3.1.0') { throw "Unexpected version" }
 foreach ($name in @($exe, "sbom.json")) {
     $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $dist $name)).Hash
@@ -17,7 +19,7 @@ if ($Signer -notmatch '^[a-f0-9]{40}$') { throw "Expected signer thumbprint requ
 $sig = Get-AuthenticodeSignature -LiteralPath (Join-Path $dist $exe)
 if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.Thumbprint -ne $Signer) { throw "Untrusted executable" }
 Add-Type -AssemblyName System.Security.Cryptography.Pkcs
-$content = [System.Security.Cryptography.Pkcs.ContentInfo]::new([IO.File]::ReadAllBytes($manifest))
+$content = [System.Security.Cryptography.Pkcs.ContentInfo]::new($manifestBytes)
 $cms = [System.Security.Cryptography.Pkcs.SignedCms]::new($content,$true)
 $cms.Decode([IO.File]::ReadAllBytes("$manifest.p7s"))
 $cms.CheckSignature($false)

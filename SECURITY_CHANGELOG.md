@@ -11,3 +11,5 @@
 | CI and tools | Pin runtime/build packages, scan versions, check static errors, compare release readers, produce a Python package SBOM, manifest and executable digest. Separate signing from PR builds. |
 
 Not independently security audited.
+
+See the [PR 2 security review](docs/PR2_SECURITY_REVIEW.md) for rotation consent, staged verification, transaction recovery and release verification changes.

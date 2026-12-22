@@ -1,6 +1,7 @@
 """Versioned streams. Every entry point here runs in a worker."""
 import hmac
 import os
+from typing import BinaryIO
 from .windows_io import source
 
 from .crypto.crypto_backend import CryptoBackend
@@ -44,27 +45,44 @@ def identify(path):
     return "DDC3", p[5]
 
 
+def _write_all(out: BinaryIO, value: bytes) -> None:
+    if out.write(value) != len(value):
+        raise OSError("short write")
+
+
 def encode(src, out, name, size, mode, password, uid, master, progress):
     from .metadata import pack
+    count = validate_block_count(size)
+    require(type(mode) is int and mode in (1, 2, 3), "format")
     prefix = b"DDC3\x01" + bytes([mode]) + uid
     env = km.wrap(prefix, master, password)
     require(len(env) <= MAX_ENVELOPE)
+    validate_envelope(mode, len(env).to_bytes(2, "big"))
     header = prefix + len(env).to_bytes(2, "big") + env
     meta = CryptoBackend.cipher(km.derive(master, uid, b"meta")).encrypt(nonce(0), pack(name, size), header)
-    out.write(header + km.tag(master, uid, b"header", header) + meta)
+    _write_all(out, header + km.tag(master, uid, b"header", header) + meta)
     cipher = CryptoBackend.cipher(km.derive(master, uid, b"data"))
-    count = validate_block_count(size)
     for i in range(count):
         n = min(BLOCK, size - BLOCK*i)
         chunk = src.read(n)
         require(len(chunk) == n, "changed")
         iv = nonce(i)
-        out.write(cipher.encrypt(iv, chunk.ljust(BLOCK, b"\0"), header + meta + iv))
+        _write_all(out, cipher.encrypt(iv, chunk.ljust(BLOCK, b"\0"), header + meta + iv))
         progress((i+1)*99//count)
     require(not src.read(1), "changed")
 
 
-def parse(src, key, password):
+Info = tuple[str, int, bytes, bytes, bytes]
+
+
+def parse(src: BinaryIO, key, password: str) -> Info:
+    return parse_protection(src, key, password)[0]
+
+
+def parse_protection(
+    src: BinaryIO, key, password: str, *, staged_record: bytes | None = None
+) -> tuple[Info, int]:
+    """Read credentials once. Rotation can check its unpublished companion in memory."""
     from .metadata import unpack
     prefix = src.read(22)
     mode, uid = validate_header(prefix)
@@ -75,9 +93,12 @@ def parse(src, key, password):
     env = src.read(n)
     require(len(env) == n)
     header = prefix + length + env
+    protection = mode
     if mode == km.PORTABLE:
-        require(not n)
-        kid, secret, _, _ = km.load(key, password)
+        kid, secret, protection, _ = (
+            km.load(key, password) if staged_record is None
+            else km.verify_record(staged_record, password)
+        )
         require(kid == uid, "badkey")
     else:
         secret = km.unwrap(prefix, env, password)
@@ -86,13 +107,14 @@ def parse(src, key, password):
     meta = src.read((META + TAG))
     name, size = unpack(CryptoBackend.cipher(km.derive(secret, uid, b"meta")).decrypt(nonce(0), meta, header))
     require(os.fstat(src.fileno()).st_size == src.tell() + validate_block_count(size)*(BLOCK+TAG))
-    return name, size, header+meta, km.derive(secret, uid, b"data"), km.derive(secret, uid, b"monitor")
+    info = name, size, header+meta, km.derive(secret, uid, b"data"), km.derive(secret, uid, b"monitor")
+    return info, protection
 
 
 def decode(src, out, info, progress):
     for chunk in authenticated_chunks(src, info, progress):
-        if out is not None and out.write(chunk) != len(chunk):
-            raise OSError("short write")
+        if out is not None:
+            _write_all(out, chunk)
 
 
 def authenticated_chunks(src, info, progress):

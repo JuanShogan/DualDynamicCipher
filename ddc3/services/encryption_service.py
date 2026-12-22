@@ -52,12 +52,11 @@ class EncryptionService:
             return f"{len(paths)}  ·  {data.name}", seed, mode, "DDC3"
         km.require(v["encrypted"], "missing")
         path = v["encrypted"][0]
-        fmt, mode = identify(path)
         if a == "recover":
             target = files.recover(path, v["key"], v["open"], self.step)
-            return str(target), None, mode, fmt
+            return str(target), None, km.PORTABLE, "DDC3"
         km.require(v["2"], "missing")
-        dest, seed = files.decrypt(
+        dest, seed, mode, fmt = files.decrypt_details(
             path, v["2"], v["key"], v["open"], v["name"], self.step
         )
         return str(dest), seed, mode, fmt

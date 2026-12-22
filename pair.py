@@ -104,7 +104,9 @@ def transform(src, out, header, size, key, decrypting, progress):
         nonce = i.to_bytes(12, "big")
         try:
             fn = cipher.decrypt if decrypting else cipher.encrypt
-            out.write(fn(nonce, chunk, header + nonce))
+            result = fn(nonce, chunk, header + nonce)
+            if out.write(result) != len(result):
+                raise OSError("short write")
         except InvalidTag:
             raise ValueError("Authentication failed. The ciphertext may have been modified.") from None
         percent = (i + 1) * 99 // count
