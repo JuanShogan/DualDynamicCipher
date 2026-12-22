@@ -11,3 +11,5 @@
 Use synthetic data and rerun frozen inputs at each gate.
 
 Sprint 1 — Use validated DDK2 streams and bound DDC3 records before key work
+
+Sprint 2 — Freeze v1 policy and isolate library primitives with public vectors

@@ -3,17 +3,12 @@ import hmac
 import os
 from .windows_io import source
 
-from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+from .crypto.crypto_backend import CryptoBackend
+from .crypto.crypto_policy import BLOCK, MAX_SIZE, MAX_ENVELOPE, META, TAG, WRAPPED
+from .crypto.nonce_policy import nonce as nonce
 import pair
 from . import key_manager as km
 from .key_manager import require, Fault
-
-BLOCK = pair.BLOCK
-
-
-def nonce(i):
-    return i.to_bytes(12, "big")
-
 
 def validate_header(prefix: bytes) -> tuple[int, bytes]:
     require(len(prefix) == 22 and prefix[:5] == b"DDC3\x01"
@@ -24,20 +19,20 @@ def validate_header(prefix: bytes) -> tuple[int, bytes]:
 def validate_envelope(mode: int, length: bytes) -> int:
     require(len(length) == 2)
     n = int.from_bytes(length, "big")
-    require((mode == km.PASSWORD and n == 76) or
-            (mode == km.WINDOWS and 0 < n <= 4096) or
+    require((mode == km.PASSWORD and n == WRAPPED) or
+            (mode == km.WINDOWS and 0 < n <= MAX_ENVELOPE) or
             (mode == km.PORTABLE and n == 0))
     return n
 
 
 def validate_block_count(size: int) -> int:
-    require(type(size) is int and 0 <= size < 2**64)
+    require(type(size) is int and 0 <= size <= MAX_SIZE)
     return pair.blocks(size)
 
 
 def validate_ciphertext_length(total: int, envelope: int) -> None:
-    count, tail = divmod(total - (24 + envelope + 32 + 1040), BLOCK + 16)
-    require(not tail and 1 <= count <= pair.blocks(2**64 - 1))
+    count, tail = divmod(total - (24 + envelope + 32 + (META + TAG)), BLOCK + TAG)
+    require(not tail and 1 <= count <= pair.blocks(MAX_SIZE))
 
 
 def identify(path):
@@ -53,11 +48,11 @@ def encode(src, out, name, size, mode, password, uid, master, progress):
     from .metadata import pack
     prefix = b"DDC3\x01" + bytes([mode]) + uid
     env = km.wrap(prefix, master, password)
-    require(len(env) <= 4096)
+    require(len(env) <= MAX_ENVELOPE)
     header = prefix + len(env).to_bytes(2, "big") + env
-    meta = AESGCM(km.derive(master, uid, b"meta")).encrypt(nonce(0), pack(name, size), header)
+    meta = CryptoBackend.cipher(km.derive(master, uid, b"meta")).encrypt(nonce(0), pack(name, size), header)
     out.write(header + km.tag(master, uid, b"header", header) + meta)
-    cipher = AESGCM(km.derive(master, uid, b"data"))
+    cipher = CryptoBackend.cipher(km.derive(master, uid, b"data"))
     count = validate_block_count(size)
     for i in range(count):
         n = min(BLOCK, size - BLOCK*i)
@@ -88,19 +83,19 @@ def parse(src, key, password):
         secret = km.unwrap(prefix, env, password)
     require(len(secret) == 32 and hmac.compare_digest(
         src.read(32), km.tag(secret, uid, b"header", header)))
-    meta = src.read(1040)
-    name, size = unpack(AESGCM(km.derive(secret, uid, b"meta")).decrypt(nonce(0), meta, header))
-    require(os.fstat(src.fileno()).st_size == src.tell() + validate_block_count(size)*(BLOCK+16))
+    meta = src.read((META + TAG))
+    name, size = unpack(CryptoBackend.cipher(km.derive(secret, uid, b"meta")).decrypt(nonce(0), meta, header))
+    require(os.fstat(src.fileno()).st_size == src.tell() + validate_block_count(size)*(BLOCK+TAG))
     return name, size, header+meta, km.derive(secret, uid, b"data"), km.derive(secret, uid, b"monitor")
 
 
 def decode(src, out, info, progress):
     _, size, aad, key, _ = info
-    cipher = AESGCM(key)
+    cipher = CryptoBackend.cipher(key)
     count = validate_block_count(size)
     for i in range(count):
         iv = nonce(i)
-        chunk = cipher.decrypt(iv, src.read(BLOCK+16), aad + iv)
+        chunk = cipher.decrypt(iv, src.read(BLOCK+TAG), aad + iv)
         n = min(BLOCK, size - BLOCK*i)
         require(len(chunk) == BLOCK and not any(chunk[n:]))
         if out is not None:
