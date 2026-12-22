@@ -398,5 +398,13 @@
       <source>full</source>
       <translation>Disk full</translation>
     </message>
+    <message>
+      <source>argon</source>
+      <translation>Argon2id</translation>
+    </message>
+    <message>
+      <source>dependencies</source>
+      <translation>Dependency versions</translation>
+    </message>
   </context>
 </TS>

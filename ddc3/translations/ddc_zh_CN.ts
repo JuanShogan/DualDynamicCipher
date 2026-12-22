@@ -398,5 +398,13 @@
       <source>full</source>
       <translation>磁盘空间不足</translation>
     </message>
+    <message>
+      <source>argon</source>
+      <translation>Argon2id</translation>
+    </message>
+    <message>
+      <source>dependencies</source>
+      <translation>依赖版本</translation>
+    </message>
   </context>
 </TS>

@@ -398,5 +398,13 @@
       <source>full</source>
       <translation>Disco lleno</translation>
     </message>
+    <message>
+      <source>argon</source>
+      <translation>Argon2id</translation>
+    </message>
+    <message>
+      <source>dependencies</source>
+      <translation>Versiones de dependencias</translation>
+    </message>
   </context>
 </TS>

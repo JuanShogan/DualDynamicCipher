@@ -17,3 +17,5 @@ Sprint 2 — Freeze v1 policy and isolate library primitives with public vectors
 Sprint 3 — Validate Windows handle paths and track staged publication and recovery
 
 Sprint 4 — Verify vault backups and add opt-in streaming rotation to new files
+
+Sprint 5 — Separate monitoring and add versioned allowlisted security diagnostics

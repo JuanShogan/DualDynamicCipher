@@ -398,5 +398,13 @@
       <source>full</source>
       <translation>容量不足</translation>
     </message>
+    <message>
+      <source>argon</source>
+      <translation>Argon2id</translation>
+    </message>
+    <message>
+      <source>dependencies</source>
+      <translation>依存関係のバージョン</translation>
+    </message>
   </context>
 </TS>

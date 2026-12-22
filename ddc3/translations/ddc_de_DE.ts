@@ -398,5 +398,13 @@
       <source>full</source>
       <translation>Speicher voll</translation>
     </message>
+    <message>
+      <source>argon</source>
+      <translation>Argon2id</translation>
+    </message>
+    <message>
+      <source>dependencies</source>
+      <translation>Abhängigkeitsversionen</translation>
+    </message>
   </context>
 </TS>

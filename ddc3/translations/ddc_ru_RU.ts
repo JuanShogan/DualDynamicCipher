@@ -398,5 +398,13 @@
       <source>full</source>
       <translation>Нет места</translation>
     </message>
+    <message>
+      <source>argon</source>
+      <translation>Argon2id</translation>
+    </message>
+    <message>
+      <source>dependencies</source>
+      <translation>Версии зависимостей</translation>
+    </message>
   </context>
 </TS>
